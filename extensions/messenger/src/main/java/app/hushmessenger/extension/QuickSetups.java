@@ -15,7 +15,7 @@ import java.util.function.Predicate;
  * someone would miss. Left out on purpose: stories, the inbox tabs, Meta AI and the other features people use, friend
  * requests, and anything that changes what other people see of you, such as typing, read receipts and anonymous
  * stories. iPhone look turns on the home header, the kept search bar and, from Android 12, the blur behind menus, and
- * SettingsActivity gives an empty header the words "Chats". Back to defaults turns every control off. Pause, the theme, update checks and the Menu row and
+ * SettingsActivity gives an empty header the words "Chats". Back to defaults returns every control to its factory setting: the liquid glass tab bar stays on, the rest turn off. Pause, the theme, update checks and the Menu row and
  * app drawer choices aren't controls, so they stay as they are.
  */
 final class QuickSetups {
@@ -40,7 +40,7 @@ final class QuickSetups {
         if ("quiet".equals(name)) for (String key : QUIET) values.put(key, true);
         else if ("privacy".equals(name)) for (String key : PRIVACY) values.put(key, true);
         else if ("iphone".equals(name)) for (String key : IPHONE) values.put(key, true);
-        else if ("defaults".equals(name)) for (String[] spec : SettingsActivity.CONTROLS) values.put(spec[0], false);
+        else if ("defaults".equals(name)) for (String[] spec : SettingsActivity.CONTROLS) values.put(spec[0], Settings.defaultOn(spec[0]));
         else throw new IllegalArgumentException("Unknown quick setup: " + name);
         return values;
     }
@@ -62,7 +62,7 @@ final class QuickSetups {
         Map<String, Boolean> changes = new LinkedHashMap<>();
         for (Map.Entry<String, Boolean> value : values.entrySet()) {
             String key = value.getKey();
-            if (settable.test(key) && prefs.getBoolean(key, false) != value.getValue()) changes.put(key, value.getValue());
+            if (settable.test(key) && Settings.isOn(prefs, key) != value.getValue()) changes.put(key, value.getValue());
         }
         return changes;
     }
