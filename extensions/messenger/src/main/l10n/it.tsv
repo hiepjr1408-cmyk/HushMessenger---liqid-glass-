@@ -1224,3 +1224,12 @@ ios_bars.title	Barre della chat traslucide
 ios_bars.description	La barra in alto della chat e la casella del messaggio diventano trasparenti, con i messaggi che scorrono sotto e si vedono sfocati, come fanno le barre su iPhone. Serve Android 12 o versioni successive.
 refresh_rate.title	Frequenza di aggiornamento dello schermo
 refresh_rate.description	Chiede allo schermo la frequenza di aggiornamento che scegli qui sotto ogni volta che si apre una schermata di Messenger, come 60 Hz per risparmiare batteria o la più alta che lo schermo supporta per uno scorrimento più fluido. Il telefono può comunque ignorarla, per esempio in modalità risparmio energetico o quando la sua impostazione di fluidità del movimento limita la frequenza.
+see_through_tab_bar_tint_heading	Tinta del vetro
+see_through_tab_bar_tint_clear	Nessuna tinta
+see_through_tab_bar_tint_blue	Blu
+see_through_tab_bar_tint_violet	Viola
+see_through_tab_bar_tint_pink	Rosa
+see_through_tab_bar_tint_mint	Menta
+see_through_tab_bar_tint_gold	Oro
+see_through_tab_bar_tint_picked	%1$s si vedrà quando Messenger si riavvia
+see_through_tab_bar_tint_help	Il vetro liquido sfoca le chat dietro la barra su Android 12 o successivo e colora il vetro. Nessuna tinta lascia il vetro senza colore; le altre gli danno un colore.
