@@ -3,6 +3,7 @@ package app.hushmessenger.extension;
 import android.annotation.TargetApi;
 import android.graphics.Canvas;
 import android.graphics.Outline;
+import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
@@ -20,21 +21,25 @@ import java.util.WeakHashMap;
 import java.util.function.BooleanSupplier;
 
 /**
- * #194 See-through tab bar. Messenger paints its floating tab bar's pill solid. With this on, the pill's fill, its
+ * #194 Liquid glass tab bar. Messenger paints its floating tab bar's pill solid. With this on, the pill's fill, its
  * hairline and its shadow come back with part of their alpha, by the level picked under the switch, so the chats that
  * scroll under the pill show through it. The shadow goes down with the fill, since a full shadow would show as a dark
  * smudge through a see-through pill. The selected tab's highlight and the icons keep theirs. The pill's paint calls
  * color() with each of the three as it reads them back. Public, since the call comes from Messenger's own package.
  *
- * <p>Frosted also blurs what's behind the pill (#277), the way Translucent chat bars blur the messages behind a chat's
- * bars. The paint hands over the pill's view as it sets the shadow. The pill is a view group whose fill a child draws,
- * with no background of its own, so the blur goes in as that background, cut to the pill's rounded outline, and the
- * see-through fill lands on top of it.
+ * <p>Frosted, the default, also blurs what's behind the pill (#277), the way Translucent chat bars blur the messages
+ * behind a chat's bars, and lays a tint over the blur like iOS liquid glass. The paint hands over the pill's view as it
+ * sets the shadow. The pill is a view group whose fill a child draws, with no background of its own, so the blur goes
+ * in as that background, cut to the pill's rounded outline, and the see-through fill lands on top of it. The glass tint,
+ * picked under the switch, colours both the blur and the pill's opaque fill so the glass keeps its tint on phones that
+ * can't blur.
  */
 public final class SeeThroughTabBar {
     static final String KEY = "see_through_tab_bar";
-    /** The level picked, one of [LEVELS]. Nothing saved means [STANDARD]. */
+    /** The level picked, one of [LEVELS]. Nothing saved means [FROSTED]. */
     static final String LEVEL = "see_through_tab_bar_level";
+    /** The tint picked, one of [TINTS]. Nothing saved means [DEFAULT_TINT]. */
+    static final String TINT = "see_through_tab_bar_tint";
     /** The levels, the most solid first. */
     static final String[] LEVELS = {"frosted", "standard", "light", "clear"};
     /** How much of each color's own alpha a level keeps, in percent, by [LEVELS]. */
@@ -43,6 +48,15 @@ public final class SeeThroughTabBar {
     static final String FROSTED = "frosted";
     /** What Frosted keeps over its blur: about the tint Translucent chat bars put over theirs. */
     static final int FROST_KEEP = 75;
+    /** The glass tints, the names saved under [TINT]. Clear leaves the glass untinted. */
+    static final String[] TINTS = {"clear", "blue", "violet", "pink", "mint", "gold"};
+    static final String DEFAULT_TINT = "blue";
+    /** Each tint's color, by [TINTS]. Clear has no color of its own. */
+    static final int[] TINT_COLOURS = {0x00FFFFFF, 0xFF0A84FF, 0xFF7B61FF, 0xFFFF4D8D, 0xFF2EDC9B, 0xFFFFC857};
+    /** How much of the opaque fill's color the picked tint takes over, in percent. */
+    static final int TINT_SHARE = 35;
+    /** How much tint sits over the blurred backdrop, out of 255. */
+    static final int GLASS_TINT = 0x40;
     /** Whether this phone can blur without the CPU. Tests answer for themselves. */
     static BooleanSupplier blurs = () -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
 
@@ -55,7 +69,9 @@ public final class SeeThroughTabBar {
     public static int color(int color) {
         try {
             if (!Settings.enabled(KEY)) return color;
-            return withAlpha(color, keeps(picked()));
+            // The pill's fill is opaque; the hairline and shadows are not, so the tint leaves them alone.
+            int base = (color >>> 24) >= 0xF0 ? mix(color, tintColour(), TINT_SHARE) : color;
+            return withAlpha(base, keeps(picked()));
         } catch (RuntimeException | LinkageError error) {
             Settings.hookFailed(KEY, "Can't make the tab bar see-through", error);
             return color;
@@ -64,7 +80,7 @@ public final class SeeThroughTabBar {
 
     /**
      * The pill's view, as its paint sets the shadow. With Frosted picked on a phone that blurs, the chats behind it show
-     * through blurred. Any other level, the switch off, Pause or safe mode takes a blur this put in back out.
+     * through blurred and tinted. Any other level, the switch off, Pause or safe mode takes a blur this put in back out.
      */
     public static void pill(View view) {
         try {
@@ -98,18 +114,42 @@ public final class SeeThroughTabBar {
         return (alpha << 24) | (color & 0x00FFFFFF);
     }
 
-    /** The saved level, or [STANDARD] when nothing or something unknown is saved. */
+    /** [color]'s red, green and blue moved [share] percent toward [tint]'s, the alpha kept as it was. */
+    static int mix(int color, int tint, int share) {
+        if ((tint >>> 24) == 0) return color;
+        int keep = 100 - share;
+        int red = (((color >> 16) & 0xFF) * keep + ((tint >> 16) & 0xFF) * share) / 100;
+        int green = (((color >> 8) & 0xFF) * keep + ((tint >> 8) & 0xFF) * share) / 100;
+        int blue = ((color & 0xFF) * keep + (tint & 0xFF) * share) / 100;
+        return (color & 0xFF000000) | (red << 16) | (green << 8) | blue;
+    }
+
+    /** The saved level, or [FROSTED] when nothing or something unknown is saved. */
     static String picked() {
         String saved = Settings.preferences == null ? null : Settings.preferences.getString(LEVEL, null);
         for (String level : LEVELS) if (level.equals(saved)) return level;
-        return STANDARD;
+        return FROSTED;
+    }
+
+    /** The saved tint, or [DEFAULT_TINT] when nothing or something unknown is saved. */
+    static String tint() {
+        String saved = Settings.preferences == null ? null : Settings.preferences.getString(TINT, null);
+        for (String tint : TINTS) if (tint.equals(saved)) return tint;
+        return DEFAULT_TINT;
+    }
+
+    /** The picked tint's color, or clear when nothing matches. */
+    static int tintColour() {
+        String picked = tint();
+        for (int i = 0; i < TINTS.length; i++) if (TINTS[i].equals(picked)) return TINT_COLOURS[i];
+        return TINT_COLOURS[0];
     }
 
     /** A level's share of each color's alpha. Frosted lets a little more through where its blur is under it. */
     static int keeps(String level) {
         if (FROSTED.equals(level) && blurs.getAsBoolean()) return FROST_KEEP;
         for (int i = 0; i < LEVELS.length; i++) if (LEVELS[i].equals(level)) return KEEPS[i];
-        return keeps(STANDARD);
+        return keeps(FROSTED);
     }
 
     /** The pill draws again whenever what's behind it scrolls or moves, so its blur keeps up with the chats. */
@@ -170,9 +210,9 @@ public final class SeeThroughTabBar {
     }
 
     /**
-     * The pill's background with Frosted on: the view behind it, blurred, inside the pill's own rounded outline, so the
-     * corners stay clear and the fill Messenger draws on top tints it. Another tab's page under the pill gets a blur of
-     * its own.
+     * The pill's background with Frosted on: the view behind it, blurred, inside the pill's own rounded outline, with the
+     * picked tint laid over the blur like liquid glass, so the corners stay clear and the fill Messenger draws on top
+     * colours it. Another tab's page under the pill gets a blur of its own.
      */
     @TargetApi(Build.VERSION_CODES.S)
     static final class Frost extends Drawable {
@@ -182,6 +222,7 @@ public final class SeeThroughTabBar {
         private final Outline outline = new Outline();
         private final Rect box = new Rect();
         private final Path shape = new Path();
+        private final Paint tintPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
         Frost(View pill) {
             this.pill = new WeakReference<>(pill);
@@ -215,6 +256,11 @@ public final class SeeThroughTabBar {
                     canvas.clipPath(shape);
                     backdrop.setBounds(getBounds());
                     backdrop.draw(canvas);
+                    int tint = tintColour();
+                    if ((tint >>> 24) != 0) {
+                        tintPaint.setColor((GLASS_TINT << 24) | (tint & 0x00FFFFFF));
+                        canvas.drawPath(shape, tintPaint);
+                    }
                 } finally {
                     canvas.restoreToCount(saved);
                 }

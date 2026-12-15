@@ -460,6 +460,15 @@ final class SettingsText {
         ENGLISH.put("see_through_tab_bar_clear", "Most see-through");
         ENGLISH.put("see_through_tab_bar_picked", "%1$s shows once Messenger restarts");
         ENGLISH.put("see_through_tab_bar_help", "Frosted blurs your chats behind the bar on Android 12 and newer, and Most see-through lets the most of them through.");
+        ENGLISH.put("see_through_tab_bar_tint_heading", "Glass tint");
+        ENGLISH.put("see_through_tab_bar_tint_clear", "Clear");
+        ENGLISH.put("see_through_tab_bar_tint_blue", "Blue");
+        ENGLISH.put("see_through_tab_bar_tint_violet", "Violet");
+        ENGLISH.put("see_through_tab_bar_tint_pink", "Pink");
+        ENGLISH.put("see_through_tab_bar_tint_mint", "Mint");
+        ENGLISH.put("see_through_tab_bar_tint_gold", "Gold");
+        ENGLISH.put("see_through_tab_bar_tint_picked", "%1$s tint shows once Messenger restarts");
+        ENGLISH.put("see_through_tab_bar_tint_help", "Liquid glass blurs the chats behind the tab bar on Android 12 and newer, and tints the glass. Clear leaves the glass untinted; the other tints give it a color.");
         ENGLISH.put("story_row_size_picked", "The stories row shows at %1$s");
         ENGLISH.put("story_row_size_help", "%1$s is closest to Messenger's own size and %2$s is the smallest.");
         ENGLISH.put("thin_story_rings_picked", "Story rings show at %1$s");

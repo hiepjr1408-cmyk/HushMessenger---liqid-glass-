@@ -108,7 +108,21 @@ public final class Settings {
         if (HostScreens.failed) return false;
         SharedPreferences prefs = preferences;
         return installed.contains(key) && prefs != null && !prefs.getBoolean("paused", false)
-                && !CrashGuard.isSafeMode() && prefs.getBoolean(key, false);
+                && !CrashGuard.isSafeMode() && prefs.getBoolean(key, defaultOn(key));
+    }
+
+    /** Whether a control starts on before anyone has saved a choice for it. */
+    static boolean defaultOn(String key) {
+        return SeeThroughTabBar.KEY.equals(key);
+    }
+
+    /** Whether [key] is on in [prefs], using its factory default when nothing is saved. */
+    static boolean isOn(SharedPreferences prefs, String key) {
+        return prefs != null && prefs.getBoolean(key, defaultOn(key));
+    }
+
+    static boolean isOn(String key) {
+        return isOn(preferences, key);
     }
 
     /** Whether Hush is on at all: not paused, not in safe mode. For a fix that has no switch of its own. */

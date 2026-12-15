@@ -77,6 +77,7 @@ final class ChoiceCodec {
         text(InvisibleButtons.HIDDEN, InvisibleButtons.KEY),
         text(InvisibleButtons.LEVELS, InvisibleButtons.KEY),
         text(SeeThroughTabBar.LEVEL, SeeThroughTabBar.KEY),
+        text(SeeThroughTabBar.TINT, SeeThroughTabBar.KEY),
         text(StoryRowSize.LEVEL, StoryRowSize.KEY),
         text(Settings.THIN_RING_LEVEL, Settings.THIN_STORY_RINGS),
         text(TabIcons.SIZE, TabIcons.KEY),
@@ -121,7 +122,7 @@ final class ChoiceCodec {
         for (String[] spec : SettingsActivity.CONTROLS) {
             String key = spec[0];
             if (installed.contains(key)) result.append(key).append('=')
-                .append(preferences.getBoolean(key, false)).append('\n');
+                .append(Settings.isOn(preferences, key)).append('\n');
         }
         for (Map.Entry<String, String> sub : Settings.SUB_SWITCHES.entrySet()) {
             if (installed.contains(sub.getValue())) result.append(sub.getKey()).append('=')
@@ -240,6 +241,8 @@ final class ChoiceCodec {
                 if (AutoReply.RULES.equals(spec.key)) return AutoReply.clean(text);
                 if (AutoReply.WAIT.equals(spec.key)) return Arrays.asList(AutoReply.WAITS).contains(text) ? text : null;
                 if (AutoReply.PICK.equals(spec.key)) return Arrays.asList(AutoReply.PICKS).contains(text) ? text : null;
+                if (SeeThroughTabBar.TINT.equals(spec.key))
+                    return Arrays.asList(SeeThroughTabBar.TINTS).contains(text) ? text : null;
                 if (HomeHeader.TEXT.equals(spec.key)) return HomeHeader.clean(text);
                 if (HiddenWords.WORDS.equals(spec.key)) return cut(text, HiddenWords.MAX_LENGTH);
                 if (MaterialYouTheme.STYLE_KEY.equals(spec.key))
