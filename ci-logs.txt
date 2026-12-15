@@ -1,0 +1,396 @@
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.9.4-bin.zip
+............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%............90%.............100%
+
+Welcome to Gradle 9.9.4!
+
+Here are the highlights of this release:
+ - Performance improvements for Kotlin DSL compilation
+ - Test filtering for non-method JUnit Platform tests
+ - Wrapper settings preserved on upgrade
+ - Predefined groups in the Problems API
+
+For more details see https://docs.gradle.org/9.9.4/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :extensions:messenger:generateBundleKey
+> Task :extensions:messenger:preBuild UP-TO-DATE
+> Task :extensions:messenger:preDebugBuild UP-TO-DATE
+> Task :extensions:messenger:generateDebugBuildConfig
+> Task :extensions:messenger:generateDebugResources
+> Task :extensions:messenger:packageDebugResources
+> Task :extensions:messenger:processDebugNavigationResources
+> Task :extensions:messenger:generateLicenseNotice
+> Task :extensions:messenger:parseDebugLocalResources
+> Task :extensions:messenger:generateSettingsTranslations
+> Task :extensions:messenger:generateDebugRFile
+> Task :extensions:messenger:compileMessengerStubs
+> Task :extensions:messenger:messengerStubsJar
+> Task :extensions:messenger:compileDebugKotlin NO-SOURCE
+> Task :extensions:messenger:javaPreCompileDebug
+> Task :extensions:messenger:checkDebugAarMetadata
+
+> Task :extensions:messenger:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :extensions:messenger:mapDebugSourceSetPaths
+> Task :extensions:messenger:compileDebugNavigationResources
+> Task :extensions:messenger:mergeDebugResources
+> Task :extensions:messenger:createDebugCompatibleScreenManifests
+> Task :extensions:messenger:extractDeepLinksDebug
+> Task :extensions:messenger:processDebugMainManifest
+> Task :extensions:messenger:processDebugManifest
+> Task :extensions:messenger:preDebugUnitTestBuild UP-TO-DATE
+> Task :extensions:messenger:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :extensions:messenger:compressDebugJavaRes NO-SOURCE
+> Task :extensions:messenger:generateDebugAssets UP-TO-DATE
+> Task :extensions:messenger:mergeDebugAssets
+> Task :extensions:messenger:mergeDebugUnitTestManifest
+> Task :extensions:messenger:processDebugUnitTestManifest
+> Task :extensions:messenger:processDebugManifestForPackage
+> Task :extensions:messenger:processDebugResources
+> Task :extensions:messenger:packageDebugUnitTestForUnitTest
+> Task :extensions:messenger:bundleDebugClassesToCompileJar
+> Task :extensions:messenger:bundleDebugClassesToRuntimeJar
+> Task :extensions:messenger:compileDebugUnitTestKotlin NO-SOURCE
+
+> Task :extensions:messenger:compileDebugUnitTestJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :extensions:messenger:compressDebugUnitTestJavaRes
+> Task :extensions:messenger:extractDebugUnitTestJavaRes
+> Task :extensions:messenger:generateDebugUnitTestConfig
+> Task :extensions:messenger:testDebugUnitTest
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797339197002.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 17m 58s
+35 actionable tasks: 34 executed, 1 from cache
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :extensions:messenger:preBuild UP-TO-DATE
+> Task :patches:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :extensions:messenger:preReleaseBuild UP-TO-DATE
+> Task :extensions:messenger:checkReleaseDuplicateClasses
+> Task :extensions:messenger:generateBundleKey UP-TO-DATE
+> Task :extensions:messenger:generateLicenseNotice UP-TO-DATE
+> Task :extensions:messenger:generateReleaseBuildConfig
+> Task :extensions:messenger:generateReleaseResources FROM-CACHE
+> Task :extensions:messenger:packageReleaseResources
+> Task :extensions:messenger:processReleaseNavigationResources FROM-CACHE
+> Task :extensions:messenger:parseReleaseLocalResources FROM-CACHE
+> Task :extensions:messenger:generateReleaseRFile FROM-CACHE
+> Task :extensions:messenger:generateSettingsTranslations UP-TO-DATE
+> Task :extensions:messenger:compileMessengerStubs UP-TO-DATE
+> Task :extensions:messenger:messengerStubsJar UP-TO-DATE
+> Task :extensions:messenger:compileReleaseKotlin NO-SOURCE
+> Task :extensions:messenger:javaPreCompileRelease FROM-CACHE
+> Task :patches:processTestResources
+
+> Task :extensions:messenger:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :extensions:messenger:mergeReleaseArtProfile
+> Task :extensions:messenger:checkReleaseAarMetadata
+> Task :extensions:messenger:mapReleaseSourceSetPaths
+> Task :extensions:messenger:compileReleaseNavigationResources FROM-CACHE
+> Task :extensions:messenger:mergeReleaseResources
+> Task :extensions:messenger:createReleaseCompatibleScreenManifests
+> Task :extensions:messenger:extractDeepLinksRelease FROM-CACHE
+> Task :extensions:messenger:processReleaseMainManifest
+> Task :extensions:messenger:processReleaseManifest
+> Task :extensions:messenger:extractProguardFiles
+> Task :extensions:messenger:compressReleaseJavaRes NO-SOURCE
+> Task :extensions:messenger:processReleaseManifestForPackage
+> Task :extensions:messenger:mergeReleaseStartupProfile
+> Task :extensions:messenger:mergeReleaseJavaResource
+> Task :extensions:messenger:processReleaseResources
+> Task :extensions:messenger:expandReleaseArtProfileWildcards
+> Task :extensions:messenger:mergeReleaseGeneratedProguardFiles
+> Task :patches:compileKotlin
+> Task :extensions:messenger:minifyReleaseWithR8
+> Task :extensions:messenger:syncExtension
+> Task :patches:processResources
+
+> Task :patches:compileKotlin
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/coexist/RestoreTrustPatch.kt:315:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/AdEvents.kt:182:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/AnalyticsUploads.kt:268:9 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/AnalyticsUploads.kt:289:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/AppearOffline.kt:126:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'FiveRegisterInstruction'.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/AppearOffline.kt:136:41 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Int'.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/AutoReplyPicture.kt:295:15 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/AutoReplyPicture.kt:336:11 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/AutoReplyPicture.kt:387:11 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/AutoReplyPicture.kt:416:11 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ChatHeadVideo.kt:180:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ChatPopups.kt:114:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ChatPopups.kt:124:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/CommunityInbox.kt:243:114 Redundant call of conversion method.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/CommunityInbox.kt:246:76 Redundant call of conversion method.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/CommunityInbox.kt:554:18 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/CommunityInbox.kt:568:17 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/CommunityInbox.kt:589:12 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ConfirmStrangers.kt:124:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ControlHooks.kt:718:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ControlHooks.kt:743:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ControlHooks.kt:777:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ControlHooks.kt:884:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ControlHooks.kt:986:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ControlHooks.kt:1236:43 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ReferenceInstruction & FiveRegisterInstruction'.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ControlHooks.kt:1254:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ControlHooks.kt:1301:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ControlHooks.kt:1339:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ControlHooks.kt:1616:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ControlHooks.kt:1649:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ControlHooks.kt:1736:9 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ControlHooks.kt:1921:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ControlHooks.kt:2102:13 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ControlHooks.kt:2315:13 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ControlHooks.kt:2395:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ControlHooks.kt:2414:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ExternalGallery.kt:441:9 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ExternalGallery.kt:455:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ExternalGallery.kt:530:9 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/GalleryToChat.kt:438:9 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/GalleryToChat.kt:479:9 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/GalleryToChat.kt:484:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/HideChats.kt:236:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/InboxRefresh.kt:70:14 Unnecessary safe call on a non-null receiver of type 'Instruction'.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/InboxRefresh.kt:114:40 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/InstantGallery.kt:200:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/LinkPlayer.kt:217:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/MarkReadButton.kt:604:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/MarkReadButton.kt:631:11 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/MarkReadButton.kt:658:11 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/MarkReadLocally.kt:111:9 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/MediaCaption.kt:204:20 Unnecessary non-null assertion (!!) on a non-null receiver of type 'FieldReference'.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/MediaCaption.kt:306:13 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/MediaCaption.kt:821:13 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/MediaCaption.kt:845:13 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/MediaCaption.kt:901:13 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/MessageLog.kt:278:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/MessageLog.kt:351:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/MessageLog.kt:447:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/MessageLogButton.kt:280:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/MessageLogButton.kt:305:11 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/MessageLogButton.kt:341:11 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/MessageLogEncryptedMedia.kt:213:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/MqttTelemetry.kt:134:9 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/NativeBubbles.kt:110:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/NativeMediaControls.kt:55:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/NativeMediaControls.kt:358:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/NativeMediaControls.kt:478:47 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/OpenChatSound.kt:124:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/PastePhoto.kt:168:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/PhoneIdSync.kt:107:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/PinnedBar.kt:309:49 Unnecessary safe call on a non-null receiver of type 'Instruction'.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/PinnedBar.kt:310:53 Unnecessary safe call on a non-null receiver of type 'Instruction'.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/PinnedBar.kt:475:9 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/PinnedBar.kt:517:9 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/PinnedChats.kt:258:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/PinnedChats.kt:326:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ProfileMenuItems.kt:167:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/QuietCalls.kt:195:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/QuietChats.kt:277:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/QuietChats.kt:299:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ReadReceipts.kt:87:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ReadReceipts.kt:377:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/RecoveryCodeRow.kt:221:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/RemoveContact.kt:409:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/RemoveContact.kt:480:11 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/SaveVoiceMenu.kt:503:9 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/SaveVoiceMenu.kt:512:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/SaveVoiceMenu.kt:654:11 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ScheduledSend.kt:159:11 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ScheduledSend.kt:184:11 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/ScreenHosts.kt:54:14 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/SearchBar.kt:178:11 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/SearchSections.kt:193:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/SearchSections.kt:208:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/SearchSections.kt:223:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/SelectAllChats.kt:437:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/SelectAllChats.kt:464:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/StoryHold.kt:111:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/SystemCamera.kt:431:9 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/TabBadges.kt:78:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/TabBadges.kt:120:65 Unnecessary safe call on a non-null receiver of type 'OneRegisterInstruction'.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/TabLabels.kt:92:5 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/UnsendMore.kt:204:29 Cast is redundant.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/UnsendMore.kt:415:27 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/UnsendMore.kt:458:10 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/UnsendMore.kt:490:10 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/controls/UnsendMore.kt:501:10 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/main/kotlin/app/hushmessenger/patches/misc/GmsCoreSupportPatch.kt:488:51 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+
+> Task :patches:compileJava NO-SOURCE
+> Task :patches:classes
+> Task :patches:jar
+> Task :patches:compileTestKotlin
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/PatcherContexts.kt:22:14 'class ResourcePatchContext : PatchContext, Closeable' is deprecated. Patches do not need a context. Use the global functions, such as document().
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/PatcherContexts.kt:22:36 'class BytecodePatchContext : PatchContext, Closeable' is deprecated. Patches do not need a context. Use the global functions, such as classDefBy().
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/PatcherContexts.kt:26:119 'class ResourcePatchContext : PatchContext, Closeable' is deprecated. Patches do not need a context. Use the global functions, such as document().
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/PatcherContexts.kt:27:118 'class BytecodePatchContext : PatchContext, Closeable' is deprecated. Patches do not need a context. Use the global functions, such as classDefBy().
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/PatcherContexts.kt:28:9 'class ResourcePatchContext : PatchContext, Closeable' is deprecated. Patches do not need a context. Use the global functions, such as document().
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/PatcherContexts.kt:40:14 'class BytecodePatchContext : PatchContext, Closeable' is deprecated. Patches do not need a context. Use the global functions, such as classDefBy().
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/PatcherContexts.kt:42:5 'class BytecodePatchContext : PatchContext, Closeable' is deprecated. Patches do not need a context. Use the global functions, such as classDefBy().
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/coexist/CloneInstallPatchTest.kt:730:53 'class ResourcePatchContext : PatchContext, Closeable' is deprecated. Patches do not need a context. Use the global functions, such as document().
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/coexist/CloneInstallPatchTest.kt:731:31 'fun document(path: String): Document' is deprecated. Use the global function.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/coexist/CloneInstallPatchTest.kt:742:31 'fun document(path: String): Document' is deprecated. Use the global function.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/coexist/RestoreTrustShapesTest.kt:47:15 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ChatHeadVideoTest.kt:232:86 Cast is redundant.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlFailureTest.kt:41:21 'fun execute(context: PatchContext): Unit' is deprecated. Patches are executed by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlFailureTest.kt:42:21 'fun finalize(context: PatchContext): Unit' is deprecated. Patches are finalized by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlFailureTest.kt:53:65 'val packageMetadata: PackageMetadata' is deprecated. Use the global property.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlFailureTest.kt:53:92 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlFailureTest.kt:72:21 'fun execute(context: PatchContext): Unit' is deprecated. Patches are executed by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlFailureTest.kt:73:23 'fun execute(context: PatchContext): Unit' is deprecated. Patches are executed by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlFailureTest.kt:75:89 'fun execute(context: PatchContext): Unit' is deprecated. Patches are executed by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlFailureTest.kt:76:38 'fun execute(context: PatchContext): Unit' is deprecated. Patches are executed by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlFailureTest.kt:77:25 'fun finalize(context: PatchContext): Unit' is deprecated. Patches are finalized by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlFailureTest.kt:81:37 'fun mutableClassDefBy(classType: String): MutableClass' is deprecated. Use the global function.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlFailureTest.kt:84:37 'fun mutableClassDefBy(classType: String): MutableClass' is deprecated. Use the global function.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlFailureTest.kt:88:27 'fun finalize(context: PatchContext): Unit' is deprecated. Patches are finalized by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlFailureTest.kt:96:20 'fun execute(context: PatchContext): Unit' is deprecated. Patches are executed by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlFailureTest.kt:98:65 'fun execute(context: PatchContext): Unit' is deprecated. Patches are executed by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlFailureTest.kt:99:20 'fun finalize(context: PatchContext): Unit' is deprecated. Patches are finalized by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlFailureTest.kt:105:17 'class ResourcePatchContext : PatchContext, Closeable' is deprecated. Patches do not need a context. Use the global functions, such as document().
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlFailureTest.kt:130:36 'fun execute(context: PatchContext): Unit' is deprecated. Patches are executed by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlFailureTest.kt:141:51 'fun execute(context: PatchContext): Unit' is deprecated. Patches are executed by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlFailureTest.kt:162:103 'fun execute(context: PatchContext): Unit' is deprecated. Patches are executed by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlFailureTest.kt:166:36 'fun finalize(context: PatchContext): Unit' is deprecated. Patches are finalized by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlFailureTest.kt:180:87 'fun finalize(context: PatchContext): Unit' is deprecated. Patches are finalized by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlFailureTest.kt:184:17 'class ResourcePatchContext : PatchContext, Closeable' is deprecated. Patches do not need a context. Use the global functions, such as document().
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlFailureTest.kt:184:73 'fun document(path: String): Document' is deprecated. Use the global function.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlFailureTest.kt:191:63 'class ResourcePatchContext : PatchContext, Closeable' is deprecated. Patches do not need a context. Use the global functions, such as document().
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlFailureTest.kt:191:85 'class BytecodePatchContext : PatchContext, Closeable' is deprecated. Patches do not need a context. Use the global functions, such as classDefBy().
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlFixtures.kt:29:18 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlLifecycleTest.kt:75:53 'class ResourcePatchContext : PatchContext, Closeable' is deprecated. Patches do not need a context. Use the global functions, such as document().
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlLifecycleTest.kt:77:53 'class BytecodePatchContext : PatchContext, Closeable' is deprecated. Patches do not need a context. Use the global functions, such as classDefBy().
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlLifecycleTest.kt:78:31 'fun document(path: String): Document' is deprecated. Use the global function.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlLifecycleTest.kt:79:85 'fun classDefForEach(action: (ClassDef) -> Unit): Unit' is deprecated. Use the global function.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlsTest.kt:28:15 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ControlsTest.kt:621:13 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/ExpandedControlsTest.kt:30:15 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:88:30 'fun execute(context: PatchContext): Unit' is deprecated. Patches are executed by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:89:56 'fun classDefBy(classType: String): ClassDef' is deprecated. Use the global function.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:90:43 'fun classDefBy(classType: String): ClassDef' is deprecated. Use the global function.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:91:32 'fun classDefBy(classType: String): ClassDef' is deprecated. Use the global function.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:92:32 'fun classDefBy(classType: String): ClassDef' is deprecated. Use the global function.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:93:32 'fun classDefBy(classType: String): ClassDef' is deprecated. Use the global function.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:94:32 'fun classDefBy(classType: String): ClassDef' is deprecated. Use the global function.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:95:32 'fun classDefBy(classType: String): ClassDef' is deprecated. Use the global function.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:103:44 'fun execute(context: PatchContext): Unit' is deprecated. Patches are executed by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:104:54 'fun classDefBy(classType: String): ClassDef' is deprecated. Use the global function.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:112:44 'fun execute(context: PatchContext): Unit' is deprecated. Patches are executed by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:113:54 'fun classDefBy(classType: String): ClassDef' is deprecated. Use the global function.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:127:44 'fun execute(context: PatchContext): Unit' is deprecated. Patches are executed by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:128:54 'fun classDefBy(classType: String): ClassDef' is deprecated. Use the global function.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:144:38 'fun execute(context: PatchContext): Unit' is deprecated. Patches are executed by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:145:40 'fun classDefBy(classType: String): ClassDef' is deprecated. Use the global function.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:150:52 'fun execute(context: PatchContext): Unit' is deprecated. Patches are executed by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:151:62 'fun classDefBy(classType: String): ClassDef' is deprecated. Use the global function.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:183:34 'fun execute(context: PatchContext): Unit' is deprecated. Patches are executed by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:184:124 'fun classDefBy(classType: String): ClassDef' is deprecated. Use the global function.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:236:30 'fun execute(context: PatchContext): Unit' is deprecated. Patches are executed by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:237:47 'fun classDefBy(classType: String): ClassDef' is deprecated. Use the global function.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:260:34 'fun execute(context: PatchContext): Unit' is deprecated. Patches are executed by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:261:40 'fun classDefBy(classType: String): ClassDef' is deprecated. Use the global function.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:278:105 'fun execute(context: PatchContext): Unit' is deprecated. Patches are executed by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:279:58 'fun classDefBy(classType: String): ClassDef' is deprecated. Use the global function.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:287:101 'fun execute(context: PatchContext): Unit' is deprecated. Patches are executed by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:293:30 'class BytecodePatchContext : PatchContext, Closeable' is deprecated. Patches do not need a context. Use the global functions, such as classDefBy().
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:293:76 'fun classDefBy(classType: String): ClassDef' is deprecated. Use the global function.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:296:30 'fun execute(context: PatchContext): Unit' is deprecated. Patches are executed by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:303:30 'fun execute(context: PatchContext): Unit' is deprecated. Patches are executed by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:313:108 'fun execute(context: PatchContext): Unit' is deprecated. Patches are executed by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:314:54 'fun classDefBy(classType: String): ClassDef' is deprecated. Use the global function.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:339:18 'class BytecodePatchContext : PatchContext, Closeable' is deprecated. Patches do not need a context. Use the global functions, such as classDefBy().
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:339:40 'class ResourcePatchContext : PatchContext, Closeable' is deprecated. Patches do not need a context. Use the global functions, such as document().
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:344:49 'fun execute(context: PatchContext): Unit' is deprecated. Patches are executed by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:350:17 'class ResourcePatchContext : PatchContext, Closeable' is deprecated. Patches do not need a context. Use the global functions, such as document().
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:351:45 'fun finalize(context: PatchContext): Unit' is deprecated. Patches are finalized by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MaterialYouPatchTest.kt:352:16 'fun document(path: String): Document' is deprecated. Use the global function.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MediaCaptionChipTest.kt:181:117 Cast is redundant.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/MediaCaptionChipTest.kt:183:114 Cast is redundant.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/NativeMediaControlsTest.kt:432:17 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/NativeMediaControlsTest.kt:507:14 'fun MutableMethod.addInstructionsWithLabels(index: Int, smaliInstructions: String, vararg externalLabels: ExternalLabel): Unit' is deprecated. addInstructions() now supports labels.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/SaveStoriesTest.kt:113:37 'fun mutableClassDefBy(classType: String): MutableClass' is deprecated. Use the global function.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/SaveStoriesTest.kt:116:34 'fun execute(context: PatchContext): Unit' is deprecated. Patches are executed by Patcher.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/controls/TabSwipeTest.kt:158:91 Cast is redundant.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/misc/CustomLauncherIconPatchTest.kt:227:49 'class ResourcePatchContext : PatchContext, Closeable' is deprecated. Patches do not need a context. Use the global functions, such as document().
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/misc/CustomLauncherIconPatchTest.kt:228:55 'fun decode(vararg patterns: String, packageName: String? = ...): List<String>' is deprecated. Use the global function.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/misc/CustomLauncherIconPatchTest.kt:229:95 'fun get(path: String, copy: Boolean = ...): File' is deprecated. Use the global function, which has this new name as a global function cannot be an operator.
+w: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/patches/src/test/kotlin/app/hushmessenger/patches/misc/CustomLauncherIconPatchTest.kt:231:106 'fun get(path: String, copy: Boolean = ...): File' is deprecated. Use the global function, which has this new name as a global function cannot be an operator.
+
+> Task :patches:compileTestJava NO-SOURCE
+> Task :patches:testClasses
+> Task :patches:test
+
+12-15 13:14:48.648  9219  9219 W ResourceType: Bad XML block: total size 7 is less than the header size 8
+
+/tmp/junit-9235783160127535481/AndroidManifest.xml.apk: error: failed to parse binary AndroidManifest.xml: failed to initialize ResXMLTree.
+/tmp/junit-9235783160127535481/resources.arsc.apk: error: corrupt resources.arsc: chunk is past the end of the document.
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797340271469.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/HushMessenger---liqid-glass-/HushMessenger---liqid-glass-/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 3m 42s
+38 actionable tasks: 26 executed, 7 from cache, 5 up-to-date
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :patches:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :extensions:messenger:preBuild UP-TO-DATE
+> Task :extensions:messenger:preReleaseBuild UP-TO-DATE
+> Task :extensions:messenger:checkReleaseDuplicateClasses UP-TO-DATE
+> Task :extensions:messenger:generateBundleKey UP-TO-DATE
+> Task :extensions:messenger:generateLicenseNotice UP-TO-DATE
+> Task :extensions:messenger:generateReleaseBuildConfig UP-TO-DATE
+> Task :extensions:messenger:generateReleaseResources UP-TO-DATE
+> Task :extensions:messenger:packageReleaseResources UP-TO-DATE
+> Task :extensions:messenger:processReleaseNavigationResources UP-TO-DATE
+> Task :extensions:messenger:parseReleaseLocalResources UP-TO-DATE
+> Task :extensions:messenger:generateReleaseRFile UP-TO-DATE
+> Task :extensions:messenger:generateSettingsTranslations UP-TO-DATE
+> Task :extensions:messenger:compileMessengerStubs UP-TO-DATE
+> Task :extensions:messenger:messengerStubsJar UP-TO-DATE
+> Task :patches:compileKotlin UP-TO-DATE
+> Task :patches:compileJava NO-SOURCE
+> Task :extensions:messenger:compileReleaseKotlin NO-SOURCE
+> Task :extensions:messenger:javaPreCompileRelease UP-TO-DATE
+> Task :extensions:messenger:compileReleaseJavaWithJavac UP-TO-DATE
+> Task :extensions:messenger:mergeReleaseArtProfile UP-TO-DATE
+> Task :extensions:messenger:checkReleaseAarMetadata UP-TO-DATE
+> Task :extensions:messenger:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :extensions:messenger:compileReleaseNavigationResources UP-TO-DATE
+> Task :extensions:messenger:mergeReleaseResources UP-TO-DATE
+> Task :extensions:messenger:createReleaseCompatibleScreenManifests UP-TO-DATE
+> Task :extensions:messenger:extractDeepLinksRelease UP-TO-DATE
+> Task :extensions:messenger:processReleaseMainManifest UP-TO-DATE
+> Task :extensions:messenger:processReleaseManifest UP-TO-DATE
+> Task :extensions:messenger:processReleaseManifestForPackage UP-TO-DATE
+> Task :extensions:messenger:processReleaseResources UP-TO-DATE
+> Task :extensions:messenger:expandReleaseArtProfileWildcards UP-TO-DATE
+> Task :extensions:messenger:extractProguardFiles UP-TO-DATE
+> Task :extensions:messenger:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :extensions:messenger:compressReleaseJavaRes NO-SOURCE
+> Task :extensions:messenger:mergeReleaseJavaResource UP-TO-DATE
+> Task :extensions:messenger:mergeReleaseStartupProfile UP-TO-DATE
+> Task :extensions:messenger:minifyReleaseWithR8 UP-TO-DATE
+> Task :extensions:messenger:syncExtension UP-TO-DATE
+> Task :patches:processResources UP-TO-DATE
+> Task :patches:classes UP-TO-DATE
+> Task :patches:jar UP-TO-DATE
+
+> Task :patches:buildAndroid
+No signing key is set, patches-0.33.0.mpp is not signed
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797340494212.json
+
+BUILD SUCCESSFUL in 21s
+36 actionable tasks: 1 executed, 35 up-to-date
+Publishing ci-logs.txt
