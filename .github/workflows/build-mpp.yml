@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   packages: read
 
 concurrency:
@@ -18,6 +18,9 @@ concurrency:
 jobs:
   test-and-build:
     runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_ACTOR: ${{ github.actor }}
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -35,26 +38,39 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Patch unit tests
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_ACTOR: ${{ github.actor }}
-        run: bash ./gradlew :patches:test --no-daemon --no-configuration-cache
+        run: |
+          set -o pipefail
+          bash ./gradlew :patches:test --no-daemon --no-configuration-cache 2>&1 | tee -a ci-logs.txt
 
       - name: Extension unit tests
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_ACTOR: ${{ github.actor }}
-        run: bash ./gradlew :extensions:messenger:testDebugUnitTest --no-daemon --no-configuration-cache
+        run: |
+          set -o pipefail
+          bash ./gradlew :extensions:messenger:testDebugUnitTest --no-daemon --no-configuration-cache 2>&1 | tee -a ci-logs.txt
 
       - name: Build .mpp
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_ACTOR: ${{ github.actor }}
-        run: bash ./gradlew :patches:buildAndroid --no-daemon --no-configuration-cache
+        run: |
+          set -o pipefail
+          bash ./gradlew :patches:buildAndroid --no-daemon --no-configuration-cache 2>&1 | tee -a ci-logs.txt
 
       - name: Upload .mpp
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: hushmessenger-liquid-glass-mpp
           path: patches/build/libs/*.mpp
           if-no-files-found: error
+
+      - name: Publish logs
+        if: always()
+        run: |
+          set -e
+          echo "Publishing ci-logs.txt" >> ci-logs.txt
+          rm -rf /tmp/ci-logs-repo && mkdir -p /tmp/ci-logs-repo && cd /tmp/ci-logs-repo
+          git init -q
+          git checkout -q -b ci-logs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp "$GITHUB_WORKSPACE/ci-logs.txt" .
+          git add ci-logs.txt
+          git commit -q -m "CI logs for ${GITHUB_SHA}"
+          git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-logs
