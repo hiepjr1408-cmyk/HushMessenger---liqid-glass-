@@ -354,7 +354,7 @@ public class SettingsReliabilityTest {
             assertEquals(palette.track, track.getColor().getDefaultColor());
             assertTrue(Settings.preferences.getBoolean("bubbles", false));
             assertFalse(Settings.enableBubbles());
-            assertEquals("0 controls enabled", ((TextView) root.findViewWithTag("enabled_count")).getText().toString());
+            assertEquals("1 control enabled", ((TextView) root.findViewWithTag("enabled_count")).getText().toString());
         }
     }
 
@@ -369,7 +369,7 @@ public class SettingsReliabilityTest {
             Toast first = ShadowToast.getLatestToast();
             assertEquals("Allow chat bubbles is on", ShadowToast.getTextOfLatestToast());
             assertTrue(Settings.enableBubbles());
-            assertEquals("1 control enabled", ((TextView) root.findViewWithTag("enabled_count")).getText().toString());
+            assertEquals("2 controls enabled", ((TextView) root.findViewWithTag("enabled_count")).getText().toString());
             root.findViewWithTag("paused").performClick();
             // A newer toast replaces the old one instead of queueing behind it.
             assertTrue(Shadows.shadowOf(first).isCancelled());

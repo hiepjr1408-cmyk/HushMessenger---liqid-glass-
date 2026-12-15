@@ -36,10 +36,12 @@ public class SettingsLocaleTest {
         try (var screen = Robolectric.buildActivity(SettingsActivity.class).setup()) {
             View root = screen.get().getWindow().getDecorView();
             assertEquals("Controls", ((TextView) root.findViewWithTag("tab_controls")).getText().toString());
-            root.findViewWithTag("people").performClick();
+            // The liquid glass tab bar starts on, so it is counted too.
             assertEquals("1 control enabled", ((TextView) root.findViewWithTag("enabled_count")).getText().toString());
-            root.findViewWithTag("stories").performClick();
+            root.findViewWithTag("people").performClick();
             assertEquals("2 controls enabled", ((TextView) root.findViewWithTag("enabled_count")).getText().toString());
+            root.findViewWithTag("stories").performClick();
+            assertEquals("3 controls enabled", ((TextView) root.findViewWithTag("enabled_count")).getText().toString());
         }
     }
 

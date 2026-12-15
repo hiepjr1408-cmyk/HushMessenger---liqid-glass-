@@ -98,7 +98,7 @@ public class SupportRowTest {
             String body = java.net.URLDecoder.decode(url.substring(prefix.length()), "UTF-8");
             assertTrue(body, body.startsWith("Versions: HushMessenger " + BuildConfig.VERSION_NAME + " on Messenger "));
             assertTrue(body, body.contains("\nErrors: Hide typing indicator (java.lang.IllegalStateException at TypingIndicator.hide:7)\n"
-                + "Controls on: Hide People You May Know, Hide stories and notes (not used yet), Hide typing indicator\n"));
+                + "Controls on: Hide People You May Know, Hide stories and notes (not used yet), See-through tab bar (not used yet), Hide typing indicator\n"));
             assertTrue(body, body.endsWith("What happened:\n\n\nWhat I expected:\n\n"));
             // No package name, so a clone install's name stays private too.
             assertFalse(body, body.contains(screen.get().getPackageName()));
