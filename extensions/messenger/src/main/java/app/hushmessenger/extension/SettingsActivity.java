@@ -740,7 +740,7 @@ public final class SettingsActivity extends Activity {
         binding = true;
         try {
             for (Switch control : switches) {
-                control.setChecked(Settings.preferences.getBoolean((String) control.getTag(), false));
+                control.setChecked(Settings.isOn((String) control.getTag()));
                 refreshStatus(control);
             }
             for (RadioButton mode : bubbleModes) mode.setChecked(mode.getTag().equals("bubble_" + Settings.selectedBubbleMode()));
@@ -1724,7 +1724,7 @@ public final class SettingsActivity extends Activity {
         labelSpace.setMarginStart(ui.dp(38));
         row.addView(labels, labelSpace);
         Switch control = ui.toggle(key, text.display(title), text.display((fresh ? text.format("new_setting") + ". " : "")
-            + (EXPERIMENTAL.contains(key) ? text.format("experimental") + ". " : "") + description), Settings.preferences.getBoolean(key, false));
+            + (EXPERIMENTAL.contains(key) ? text.format("experimental") + ". " : "") + description), Settings.isOn(key));
         LinearLayout.LayoutParams switchParams = new LinearLayout.LayoutParams(ui.dp(48), -2);
         // Normal-size App descriptions span the panel. Large text reserves a separate switch column.
         switchParams.setMarginStart(ui.dp(overlay ? -48 : 12));
@@ -2152,7 +2152,7 @@ public final class SettingsActivity extends Activity {
             // The report says "unknown" instead.
         }
         Map<String, String> failures = Settings.lastHookErrors();
-        java.util.function.Predicate<String> switchOn = key -> Settings.preferences.getBoolean(key, false);
+        java.util.function.Predicate<String> switchOn = Settings::isOn;
         List<String> on = ProblemReport.titlesOn(installedControls, switchOn, Settings::lastActive, failures,
             ProblemReport.subSwitchesOn(Settings.SUB_SWITCHES, switchOn, key -> SettingsText.ENGLISH.getOrDefault(key, key)));
         return new ProblemReport.Facts(BuildConfig.VERSION_NAME, messenger, code,
@@ -2529,7 +2529,7 @@ public final class SettingsActivity extends Activity {
             for (int i = 0; i < controlRows.size(); i++) {
                 if (!controlRows.get(i).getTag().equals(group.getTag()) || controlRows.get(i).getVisibility() != View.VISIBLE) continue;
                 shown++;
-                if (Settings.preferences.getBoolean(installedControls.get(i)[0], false)) on++;
+                if (Settings.isOn(installedControls.get(i)[0])) on++;
             }
             TextView tally = (TextView) ((LinearLayout) group.getChildAt(0)).getChildAt(1);
             String counted = text.get("group_on", on, shown);
@@ -2557,7 +2557,7 @@ public final class SettingsActivity extends Activity {
         updateTallies();
         if (enabledCount == null) return;
         int enabled = 0, saved = 0;
-        for (String[] spec : installedControls) if (Settings.preferences.getBoolean(spec[0], false)) {
+        for (String[] spec : installedControls) if (Settings.isOn(spec[0])) {
             saved++;
             if (Settings.available(spec[0])) enabled++;
         }
