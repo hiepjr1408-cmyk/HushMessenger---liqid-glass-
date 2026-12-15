@@ -99,7 +99,7 @@ public class QuickSetupsTest {
             root.findViewWithTag("quick_defaults").performClick();
             // The Privacy controls back off, and typing with them.
             assertEquals("Changed " + (QuickSetups.PRIVACY.size() + 1) + " controls", ShadowToast.getTextOfLatestToast());
-            for (String key : controls()) assertEquals(key, Settings.defaultOn(key), Settings.preferences.getBoolean(key, false));
+            for (String key : controls()) assertEquals(key, Settings.defaultOn(key), Settings.isOn(Settings.preferences, key));
             // Pause isn't a control, so it stays as it was.
             assertTrue(Settings.preferences.getBoolean("paused", false));
             assertTrue(((Switch) root.findViewWithTag("paused")).isChecked());

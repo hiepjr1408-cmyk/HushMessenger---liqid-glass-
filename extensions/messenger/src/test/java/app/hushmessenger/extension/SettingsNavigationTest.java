@@ -307,16 +307,17 @@ public class SettingsNavigationTest {
         try (var screen = Robolectric.buildActivity(SettingsActivity.class).setup()) {
             View root = screen.get().getWindow().getDecorView();
             TextView count = root.findViewWithTag("enabled_count");
-            assertEquals("0 controls enabled", count.getText().toString());
-            ((Switch) root.findViewWithTag("people")).performClick();
+            // The liquid glass tab bar starts on, so it is counted too.
             assertEquals("1 control enabled", count.getText().toString());
-            ((Switch) root.findViewWithTag("stories")).performClick();
+            ((Switch) root.findViewWithTag("people")).performClick();
             assertEquals("2 controls enabled", count.getText().toString());
+            ((Switch) root.findViewWithTag("stories")).performClick();
+            assertEquals("3 controls enabled", count.getText().toString());
             ((Switch) root.findViewWithTag("paused")).performClick();
             assertEquals("Changes paused", count.getText().toString());
             assertFalse(Settings.hideStories());
             ((Switch) root.findViewWithTag("paused")).performClick();
-            assertEquals("2 controls enabled", count.getText().toString());
+            assertEquals("3 controls enabled", count.getText().toString());
             assertTrue(Settings.hideStories());
         }
     }

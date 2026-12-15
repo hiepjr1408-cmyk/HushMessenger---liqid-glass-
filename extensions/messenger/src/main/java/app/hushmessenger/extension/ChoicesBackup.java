@@ -279,7 +279,7 @@ final class ChoicesBackup {
         Map<String, ?> current = prefs.getAll();
         SharedPreferences.Editor editor = prefs.edit();
         for (Map.Entry<String, Boolean> choice : supported.entrySet()) {
-            if (prefs.getBoolean(choice.getKey(), false) != choice.getValue()) changedKeys.add(choice.getKey());
+            if (Settings.isOn(prefs, choice.getKey()) != choice.getValue()) changedKeys.add(choice.getKey());
             if (!"paused".equals(choice.getKey())) {
                 restored.total++;
                 if (changedKeys.contains(choice.getKey())) restored.changed++;
