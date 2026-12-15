@@ -58,9 +58,9 @@ public class QuickSetupsTest {
         assertEquals(QuickSetups.PRIVACY.size(), new HashSet<>(QuickSetups.PRIVACY).size());
         assertFalse(QuickSetups.values("quiet").containsValue(false));
         assertFalse(QuickSetups.values("privacy").containsValue(false));
-        // Back to defaults is every control, off: no control is on until someone turns it on.
+        // Back to defaults is every control at its factory setting: liquid glass tab bar on, the rest off.
         assertEquals(controls(), QuickSetups.values("defaults").keySet());
-        assertFalse(QuickSetups.values("defaults").containsValue(true));
+        for (String key : controls()) assertEquals(key, Settings.defaultOn(key), QuickSetups.values("defaults").get(key));
         assertThrows(IllegalArgumentException.class, () -> QuickSetups.values("loud"));
     }
 
@@ -99,7 +99,7 @@ public class QuickSetupsTest {
             root.findViewWithTag("quick_defaults").performClick();
             // The Privacy controls back off, and typing with them.
             assertEquals("Changed " + (QuickSetups.PRIVACY.size() + 1) + " controls", ShadowToast.getTextOfLatestToast());
-            for (String key : controls()) assertFalse(key, Settings.preferences.getBoolean(key, false));
+            for (String key : controls()) assertEquals(key, Settings.defaultOn(key), Settings.preferences.getBoolean(key, false));
             // Pause isn't a control, so it stays as it was.
             assertTrue(Settings.preferences.getBoolean("paused", false));
             assertTrue(((Switch) root.findViewWithTag("paused")).isChecked());

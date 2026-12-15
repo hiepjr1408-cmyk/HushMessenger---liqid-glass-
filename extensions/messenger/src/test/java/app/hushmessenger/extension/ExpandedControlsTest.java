@@ -31,10 +31,12 @@ public class ExpandedControlsTest {
         for (String[] spec : SettingsActivity.CONTROLS) {
             String key = spec[0];
             assertTrue(Settings.installed.contains(key));
+            assertEquals(key, Settings.defaultOn(key), Settings.enabled(key));
+            Settings.preferences.edit().putBoolean(key, false).commit();
             assertFalse(Settings.enabled(key));
             Settings.preferences.edit().putBoolean(key, true).commit();
             assertTrue(Settings.enabled(key));
-            for (String other : Settings.installed) if (!other.equals(key)) assertFalse(Settings.enabled(other));
+            for (String other : Settings.installed) if (!other.equals(key) && !Settings.defaultOn(other)) assertFalse(Settings.enabled(other));
             Settings.preferences.edit().putBoolean("paused", true).commit();
             assertFalse(Settings.enabled(key));
             assertTrue(Settings.preferences.getBoolean(key, false));
