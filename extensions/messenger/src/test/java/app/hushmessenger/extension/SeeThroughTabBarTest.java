@@ -91,16 +91,24 @@ public class SeeThroughTabBarTest {
         Settings.preferences.edit().putBoolean(SeeThroughTabBar.KEY, on).putString(SeeThroughTabBar.LEVEL, level).commit();
     }
 
+    @Test public void freshInstallStartsOnWithFrostedGlassAndBlueTint() {
+        assertEquals("frosted", SeeThroughTabBar.picked());
+        assertEquals("blue", SeeThroughTabBar.tint());
+        assertTrue(Settings.enabled(SeeThroughTabBar.KEY));
+        assertTrue(SeeThroughTabBar.frosts());
+    }
+
     @Test public void offThePillKeepsMessengersColors() {
+        Settings.preferences.edit().putBoolean(SeeThroughTabBar.KEY, false).commit();
         for (int color : new int[] {FILL, EDGE, SHADOW}) assertEquals(color, SeeThroughTabBar.color(color));
     }
 
     @Test public void onEachColorKeepsTheLevelsShareOfItsOwnAlpha() {
-        Settings.preferences.edit().putBoolean(SeeThroughTabBar.KEY, true).commit();
-        // Nothing picked is Standard, 70%: 255 to 179, 0x1F to 22 and 0x33 to 36, the color itself untouched.
-        assertEquals(0xB3242526, SeeThroughTabBar.color(FILL));
-        assertEquals(0x16FFFFFF, SeeThroughTabBar.color(EDGE));
-        assertEquals(0x24000000, SeeThroughTabBar.color(SHADOW));
+        Settings.preferences.edit().putBoolean(SeeThroughTabBar.KEY, true).putString(SeeThroughTabBar.TINT, "clear").commit();
+        // Nothing picked is Frosted, 75%: 255 to 191, 0x1F to 23 and 0x33 to 38, the color itself untouched.
+        assertEquals(0xBF242526, SeeThroughTabBar.color(FILL));
+        assertEquals(0x17FFFFFF, SeeThroughTabBar.color(EDGE));
+        assertEquals(0x26000000, SeeThroughTabBar.color(SHADOW));
         // Frosted keeps 75% over its blur (255 to 191), the rest 70, 50 and 30.
         int[] fills = {0xBF242526, 0xB3242526, 0x80242526, 0x4D242526};
         for (int i = 0; i < SeeThroughTabBar.LEVELS.length; i++) {
@@ -111,10 +119,26 @@ public class SeeThroughTabBarTest {
         SeeThroughTabBar.blurs = () -> false;
         Settings.preferences.edit().putString(SeeThroughTabBar.LEVEL, "frosted").commit();
         assertEquals(0xD9242526, SeeThroughTabBar.color(FILL));
-        // A level this build doesn't know reads as Standard.
+        // A level this build doesn't know reads as Frosted.
+        SeeThroughTabBar.blurs = () -> true;
         Settings.preferences.edit().putString(SeeThroughTabBar.LEVEL, "glass").commit();
-        assertEquals(0xB3242526, SeeThroughTabBar.color(FILL));
+        assertEquals(0xBF242526, SeeThroughTabBar.color(FILL));
         assertEquals("a clear color stays clear", 0x00FFFFFF, SeeThroughTabBar.color(0x00FFFFFF));
+    }
+
+    @Test public void pickedTintColoursTheOpaqueFillButNotTheHairlineOrShadow() {
+        Settings.preferences.edit().putBoolean(SeeThroughTabBar.KEY, true).putString(SeeThroughTabBar.TINT, "blue").commit();
+        // Blue takes 35% of the opaque fill's color (24,37,38 to 1a,46,71), then Frosted keeps 75% alpha.
+        assertEquals(0xBF1A4671, SeeThroughTabBar.color(FILL));
+        assertEquals(0x17FFFFFF, SeeThroughTabBar.color(EDGE));
+        assertEquals(0x26000000, SeeThroughTabBar.color(SHADOW));
+        Settings.preferences.edit().putString(SeeThroughTabBar.TINT, "violet").commit();
+        assertEquals(0xBF423A71, SeeThroughTabBar.color(FILL));
+        Settings.preferences.edit().putString(SeeThroughTabBar.TINT, "clear").commit();
+        assertEquals(0xBF242526, SeeThroughTabBar.color(FILL));
+        // A tint this build doesn't know reads as Blue.
+        Settings.preferences.edit().putString(SeeThroughTabBar.TINT, "rainbow").commit();
+        assertEquals(0xBF1A4671, SeeThroughTabBar.color(FILL));
     }
 
     @Test public void pausedOrInSafeModeThePillIsMessengers() {
@@ -135,15 +159,28 @@ public class SeeThroughTabBarTest {
             View row = root.findViewWithTag(SeeThroughTabBar.KEY);
             assertSame("inside the switch's block", ((View) row.getParent()).getParent(), group.getParent());
             assertEquals(SeeThroughTabBar.LEVELS.length, group.getChildCount());
-            RadioButton standard = root.findViewWithTag(SeeThroughTabBar.LEVEL + "_standard");
-            assertTrue("Standard shows until one is picked", standard.isChecked());
+            RadioButton frosted = root.findViewWithTag(SeeThroughTabBar.LEVEL + "_frosted");
+            assertTrue("Frosted shows until one is picked", frosted.isChecked());
             RadioButton clear = root.findViewWithTag(SeeThroughTabBar.LEVEL + "_clear");
             assertEquals("Most see-through", clear.getText().toString());
             clear.performClick();
             assertEquals("clear", Settings.preferences.getString(SeeThroughTabBar.LEVEL, null));
             assertTrue(clear.isChecked());
-            assertFalse(standard.isChecked());
+            assertFalse(frosted.isChecked());
             assertEquals("Most see-through shows once Messenger restarts", ShadowToast.getTextOfLatestToast());
+
+            RadioGroup tints = root.findViewWithTag("see_through_tab_bar_tint_choices");
+            assertNotNull(tints);
+            assertEquals(SeeThroughTabBar.TINTS.length, tints.getChildCount());
+            RadioButton blue = root.findViewWithTag(SeeThroughTabBar.TINT + "_blue");
+            assertTrue("Blue shows until one is picked", blue.isChecked());
+            RadioButton violet = root.findViewWithTag(SeeThroughTabBar.TINT + "_violet");
+            assertEquals("Violet", violet.getText().toString());
+            violet.performClick();
+            assertEquals("violet", Settings.preferences.getString(SeeThroughTabBar.TINT, null));
+            assertTrue(violet.isChecked());
+            assertFalse(blue.isChecked());
+            assertEquals("Violet tint shows once Messenger restarts", ShadowToast.getTextOfLatestToast());
         }
     }
 
@@ -164,9 +201,19 @@ public class SeeThroughTabBarTest {
         Bitmap drawn = Bitmap.createBitmap(PILL_WIDTH, PILL_HEIGHT, Bitmap.Config.ARGB_8888);
         frost.setBounds(0, 0, PILL_WIDTH, PILL_HEIGHT);
         frost.draw(new Canvas(drawn));
-        assertEquals("the blur sits on the page's own color", PAGE, drawn.getPixel(PILL_WIDTH / 2, PILL_HEIGHT / 2));
+        int tinted = drawn.getPixel(PILL_WIDTH / 2, PILL_HEIGHT / 2);
+        assertNotEquals("the default blue tint colours the blurred glass", PAGE, tinted);
+        assertEquals("the page's red stays, the blue tint raises green and blue", PAGE & 0xFF0000, tinted & 0xFF0000);
+        assertTrue("green rises", ((tinted >> 8) & 0xFF) > ((PAGE >> 8) & 0xFF));
+        assertTrue("blue rises", (tinted & 0xFF) > (PAGE & 0xFF));
         assertEquals("the rounded corners stay clear", 0, drawn.getPixel(0, 0));
         assertEquals(0, drawn.getPixel(PILL_WIDTH - 1, PILL_HEIGHT - 1));
+
+        Settings.preferences.edit().putString(SeeThroughTabBar.TINT, "clear").commit();
+        Bitmap clear = Bitmap.createBitmap(PILL_WIDTH, PILL_HEIGHT, Bitmap.Config.ARGB_8888);
+        frost.setBounds(0, 0, PILL_WIDTH, PILL_HEIGHT);
+        frost.draw(new Canvas(clear));
+        assertEquals("Clear leaves the blur on the page's own color", PAGE, clear.getPixel(PILL_WIDTH / 2, PILL_HEIGHT / 2));
     }
 
     @Test public void anotherLevelOrTheSwitchOffTakesTheBlurBackOut() {
@@ -224,10 +271,13 @@ public class SeeThroughTabBarTest {
         assertSame("a bare view is used when it's all there is", backdrop, frost.behind());
     }
 
-    @Test public void aBackupCarriesTheLevelOnlyWithTheSwitch() {
-        Settings.preferences.edit().putBoolean(SeeThroughTabBar.KEY, true).putString(SeeThroughTabBar.LEVEL, "frosted").commit();
+    @Test public void aBackupCarriesTheLevelAndTintOnlyWithTheSwitch() {
+        Settings.preferences.edit().putBoolean(SeeThroughTabBar.KEY, true).putString(SeeThroughTabBar.LEVEL, "frosted")
+            .putString(SeeThroughTabBar.TINT, "violet").commit();
         String backup = ChoiceCodec.encode(Settings.preferences, Set.of(SeeThroughTabBar.KEY));
-        assertEquals(Map.of("paused", false, SeeThroughTabBar.KEY, true, SeeThroughTabBar.LEVEL, "frosted"), ChoiceCodec.parse(backup));
+        assertEquals(Map.of("paused", false, SeeThroughTabBar.KEY, true, SeeThroughTabBar.LEVEL, "frosted",
+            SeeThroughTabBar.TINT, "violet"), ChoiceCodec.parse(backup));
         assertFalse(ChoiceCodec.encode(Settings.preferences, Set.of("stories")).contains(SeeThroughTabBar.LEVEL));
+        assertFalse(ChoiceCodec.encode(Settings.preferences, Set.of("stories")).contains(SeeThroughTabBar.TINT));
     }
 }
