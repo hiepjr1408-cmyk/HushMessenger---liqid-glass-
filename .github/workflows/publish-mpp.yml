@@ -1,0 +1,33 @@
+name: Publish built .mpp release
+
+on:
+  push:
+    branches: [mpp-release]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the successful build artifact and publish it as a release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          run_id=$(gh run list -R "$GITHUB_REPOSITORY" --workflow build-mpp.yml --branch liquid-glass-tab-bar --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          echo "Publishing artifact from run $run_id"
+          mkdir -p dist
+          gh run download "$run_id" -R "$GITHUB_REPOSITORY" -n hushmessenger-liquid-glass-mpp -D dist
+          find dist -name '*.mpp' -print
+          mpp=$(find dist -name '*.mpp' | head -1)
+          test -n "$mpp"
+          (cd "$(dirname "$mpp")" && sha256sum "$(basename "$mpp")" > SHA256SUMS.txt)
+          tag=liquid-glass-tab-bar-build
+          gh release delete "$tag" -R "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
+          gh release create "$tag" "$mpp" "$(dirname "$mpp")/SHA256SUMS.txt" -R "$GITHUB_REPOSITORY" --prerelease \
+            --title "HushMessenger 0.33.0 liquid glass tab bar" \
+            --notes "Unsigned Morphe patch bundle built by GitHub Actions run $run_id from the liquid-glass-tab-bar branch. Built for Messenger 590.0.0.61.199."
+          git push "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" --delete mpp-release || true
