@@ -37,15 +37,15 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Patch unit tests
-        run: |
-          set -o pipefail
-          bash ./gradlew :patches:test --no-daemon --no-configuration-cache 2>&1 | tee -a ci-logs.txt
-
       - name: Extension unit tests
         run: |
           set -o pipefail
           bash ./gradlew :extensions:messenger:testDebugUnitTest --no-daemon --no-configuration-cache 2>&1 | tee -a ci-logs.txt
+
+      - name: Patch unit tests
+        run: |
+          set -o pipefail
+          bash ./gradlew :patches:test --no-daemon --no-configuration-cache 2>&1 | tee -a ci-logs.txt
 
       - name: Build .mpp
         run: |
