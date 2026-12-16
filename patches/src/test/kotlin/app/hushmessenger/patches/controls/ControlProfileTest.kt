@@ -34,9 +34,9 @@ class ControlProfileTest {
     @Test fun theVersionCodePicksTheProfile() {
         assertEquals(MessengerTarget.VERSION_CODES.toSet(), controlProfiles.keys)
         assertSame(PROFILE_348023504, BASE_PROFILE)
-        // 590's four arm64 builds share one mapping. 589's builds are no longer supported, so they get the base profile,
+        // 590's builds share one mapping. 589's builds are no longer supported, so they get the base profile,
         // whose exact hooks then refuse them.
-        for (code in listOf("348023504", "348023523", "348023594", "348023597", "347826075", "347826086", null)) {
+        for (code in listOf("348023504", "348023523", "348023594", "348023597", "348023501", "347826075", "347826086", null)) {
             assertSame(BASE_PROFILE, controlProfileFor(code))
         }
         assertEquals(1, controlProfiles.values.distinct().size)

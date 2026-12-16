@@ -105,6 +105,7 @@ These start unselected:
 | Package | `com.facebook.orca` |
 | Version | `590.0.0.61.199` |
 | Version codes, arm64-v8a | `348023504`, `348023523`, `348023594`, `348023597` |
+| Version code, armeabi-v7a | `348023501` (liquid-glass tab bar build; controls whose hooks differ are not applied) |
 | Icons for one screen density | 120-160 dpi `348023504`, `348023594`. 360-480 dpi `348023523`, `348023597` |
 | Minimum Android version | Android 9 (API 28) |
 | APKMirror download | [590.0.0.61.199](https://www.apkmirror.com/apk/facebook-2/messenger/facebook-messenger-590-0-0-61-199-release/) |
@@ -118,6 +119,7 @@ SHA-256 of the stock APKs the checks ran against:
 348023523  141906a89e9bdee097151caa9f3fb366145d7eaf4287278aab3055d2d382edc2
 348023594  2e0cbdfb01580e580618e0e2e1f91b828f61a7c8fb91b07efc9bc8e92ea3ce89
 348023597  027e3dca7f743b93ac6de42fb101056731b9a357381350feeedb9a422da0fa72
+348023501  0b6eeb466204b47f1f528d6d26c36b5bc57c35b7057e61f979dc1c141ad26f9e
 ```
 
 On Windows, compare your file with `Get-FileHash -Algorithm SHA256 .\messenger.apk`. Meta sometimes publishes different APKs under one version name.

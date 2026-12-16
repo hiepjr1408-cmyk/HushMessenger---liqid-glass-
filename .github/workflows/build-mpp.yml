@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test-and-build:
+  extension-tests:
     runs-on: ubuntu-latest
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -38,6 +38,37 @@ jobs:
       - name: Extension unit tests
         run: bash ./gradlew :extensions:messenger:testDebugUnitTest --no-daemon --no-configuration-cache
 
+      - name: Upload extension test reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: extension-test-reports
+          path: |
+            extensions/messenger/build/reports/tests/
+            extensions/messenger/build/test-results/
+          if-no-files-found: ignore
+
+  patch-tests-and-build:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_ACTOR: ${{ github.actor }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4.0.4
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Patch unit tests
         run: bash ./gradlew :patches:test --no-daemon --no-configuration-cache
 
@@ -51,14 +82,12 @@ jobs:
           path: patches/build/libs/*.mpp
           if-no-files-found: error
 
-      - name: Upload test reports
+      - name: Upload patch test reports
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: test-reports
+          name: patch-test-reports
           path: |
             patches/build/reports/tests/
             patches/build/test-results/
-            extensions/messenger/build/reports/tests/
-            extensions/messenger/build/test-results/
           if-no-files-found: ignore

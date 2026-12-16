@@ -29,8 +29,8 @@ internal class ControlProfile(
 )
 
 /**
- * 590.0.0.61.199's builds, 348023504. The same mapping serves 348023523, 348023594 and 348023597, all four
- * arm64. Generated from 348023504's record.
+ * 590.0.0.61.199's builds, 348023504. The same mapping serves 348023523, 348023594 and 348023597 (all arm64) and
+ * the armeabi-v7a 348023501, for the controls whose hooks match that build. Generated from 348023504's record.
  */
 internal val PROFILE_348023504 = ControlProfile(
     hooks = mapOf(
@@ -455,6 +455,7 @@ internal val controlProfiles: Map<Int, ControlProfile> = mapOf(
     348023523 to PROFILE_348023504,
     348023594 to PROFILE_348023504,
     348023597 to PROFILE_348023504,
+    348023501 to PROFILE_348023504,
 )
 
 /** The table [controlProfileFor] reads. Tests that run the patch on a synthetic APK swap it. */

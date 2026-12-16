@@ -244,9 +244,9 @@ public class SeeThroughTabBarTest {
         View stripes = new View(screen.get()) {
             @Override protected void onDraw(Canvas canvas) {
                 canvas.drawColor(0xFF0055FF);
-                // A red band just outside the pill's left edge, where only refraction can pull it into the glass.
+                // A red band across the pill's left edge, so the lens moves where red ends inside the glass.
                 int left = pill.getLeft();
-                canvas.drawRect(left - 30, 0, left + 2, getHeight(), red);
+                canvas.drawRect(left - 30, 0, left + 12, getHeight(), red);
             }
         };
         chats.addView(stripes, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));

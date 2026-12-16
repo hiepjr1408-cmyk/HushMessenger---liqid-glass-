@@ -29,8 +29,8 @@ class DexSiteContractTest {
     @Test
     fun eachBuildAcceptsOnlyItsOwnInstructionSites() {
         assertEquals(MessengerTarget.VERSION_CODES.toSet(), expectedDexSitesByBuild.keys)
-        // 590's four arm64 builds load the permissions at the same sites.
-        for (code in listOf("348023504", "348023523", "348023594", "348023597")) validateDexSites(expectedDexSites348023504.toList(), expectedDexSitesFor(code))
+        // 590's builds load the permissions at the same sites.
+        for (code in listOf("348023504", "348023523", "348023594", "348023597", "348023501")) validateDexSites(expectedDexSites348023504.toList(), expectedDexSitesFor(code))
         assertEquals(3, expectedDexSites348023504.size)
         val sites = expectedDexSitesByBuild + (348023505 to otherSites)
         validateDexSites(otherSites.toList(), expectedDexSitesFor("348023505", sites))

@@ -107,6 +107,7 @@ internal val expectedDexSitesByBuild: Map<Int, Map<String, String>> = mapOf(
     348023523 to expectedDexSites348023504,
     348023594 to expectedDexSites348023504,
     348023597 to expectedDexSites348023504,
+    348023501 to expectedDexSites348023504,
 )
 
 internal fun expectedDexSitesFor(
