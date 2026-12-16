@@ -3,7 +3,9 @@ package app.hushmessenger.extension;
 import android.app.Activity;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.Outline;
+import android.graphics.Paint;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Looper;
@@ -41,6 +43,7 @@ public class SeeThroughTabBarTest {
     /** The pill's size and the solid color the chats' page sits on. */
     private static final int PILL_WIDTH = 200, PILL_HEIGHT = 60, PAGE = 0xFF0A0B0C;
     private static final BooleanSupplier STOCK = SeeThroughTabBar.blurs;
+    private static final float STOCK_REFRACTION = SeeThroughTabBar.REFRACTION;
 
     private ActivityController<Activity> screen;
     private FrameLayout chats;
@@ -54,10 +57,12 @@ public class SeeThroughTabBarTest {
         Settings.activeAt.clear();
         CrashGuard.resetForTests();
         SeeThroughTabBar.blurs = () -> true;
+        SeeThroughTabBar.REFRACTION = STOCK_REFRACTION;
     }
 
     @After public void close() {
         SeeThroughTabBar.blurs = STOCK;
+        SeeThroughTabBar.REFRACTION = STOCK_REFRACTION;
         if (screen != null) screen.pause().stop().destroy();
     }
 
@@ -89,6 +94,17 @@ public class SeeThroughTabBarTest {
 
     private void pick(boolean on, String level) {
         Settings.preferences.edit().putBoolean(SeeThroughTabBar.KEY, on).putString(SeeThroughTabBar.LEVEL, level).commit();
+    }
+
+    private static Bitmap drawFrost(Drawable frost) {
+        Bitmap drawn = Bitmap.createBitmap(PILL_WIDTH, PILL_HEIGHT, Bitmap.Config.ARGB_8888);
+        frost.setBounds(0, 0, PILL_WIDTH, PILL_HEIGHT);
+        frost.draw(new Canvas(drawn));
+        return drawn;
+    }
+
+    private static int luminance(int color) {
+        return Math.round(0.2126f * Color.red(color) + 0.7152f * Color.green(color) + 0.0722f * Color.blue(color));
     }
 
     @Test public void freshInstallStartsOnWithFrostedGlassAndBlueTint() {
@@ -210,10 +226,48 @@ public class SeeThroughTabBarTest {
         assertEquals(0, drawn.getPixel(PILL_WIDTH - 1, PILL_HEIGHT - 1));
 
         Settings.preferences.edit().putString(SeeThroughTabBar.TINT, "clear").commit();
-        Bitmap clear = Bitmap.createBitmap(PILL_WIDTH, PILL_HEIGHT, Bitmap.Config.ARGB_8888);
-        frost.setBounds(0, 0, PILL_WIDTH, PILL_HEIGHT);
-        frost.draw(new Canvas(clear));
+        Bitmap clear = drawFrost(frost);
         assertEquals("Clear leaves the blur on the page's own color", PAGE, clear.getPixel(PILL_WIDTH / 2, PILL_HEIGHT / 2));
+    }
+
+    /**
+     * Liquid glass beyond the blur: a specular highlight catches the top rim, and the backdrop is magnified through the
+     * glass so content just outside the pill bends into its edge (the refraction). Native graphics so the pixels are real.
+     */
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    @Test public void liquidGlassHighlightsItsRimAndRefractsTheBackdropAtItsEdge() {
+        Settings.preferences.edit().putString(SeeThroughTabBar.TINT, "clear").commit();
+        pick(true, "frosted");
+        openTabs();
+        Paint red = new Paint();
+        red.setColor(0xFFFF2200);
+        View stripes = new View(screen.get()) {
+            @Override protected void onDraw(Canvas canvas) {
+                canvas.drawColor(0xFF0055FF);
+                // A red band just outside the pill's left edge, where only refraction can pull it into the glass.
+                int left = pill.getLeft();
+                canvas.drawRect(left - 30, 0, left + 2, getHeight(), red);
+            }
+        };
+        chats.addView(stripes, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        SeeThroughTabBar.pill(pill);
+        Drawable frost = pill.getBackground();
+        assertTrue(frost instanceof SeeThroughTabBar.Frost);
+
+        Bitmap glass = drawFrost(frost);
+        int centre = glass.getPixel(PILL_WIDTH / 2, PILL_HEIGHT / 2);
+        int rim = glass.getPixel(PILL_WIDTH / 2, 1);
+        assertTrue("the rim catches a specular highlight", luminance(rim) > luminance(centre) + 12);
+        assertEquals("the rounded corner stays clear", 0, glass.getPixel(0, 0));
+
+        SeeThroughTabBar.REFRACTION = 1f;
+        Bitmap flat = drawFrost(frost);
+        SeeThroughTabBar.REFRACTION = STOCK_REFRACTION;
+        Bitmap bent = drawFrost(frost);
+        int changed = 0;
+        for (int x = 4; x < 16; x++) for (int y = 24; y < 36; y++) if (flat.getPixel(x, y) != bent.getPixel(x, y)) changed++;
+        assertTrue("the lens bends the chats into the left edge", changed > 0);
     }
 
     @Test public void anotherLevelOrTheSwitchOffTakesTheBlurBackOut() {

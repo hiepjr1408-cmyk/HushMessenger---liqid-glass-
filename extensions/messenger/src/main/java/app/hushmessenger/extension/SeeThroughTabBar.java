@@ -2,10 +2,13 @@ package app.hushmessenger.extension;
 
 import android.annotation.TargetApi;
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
 import android.graphics.Outline;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.util.Log;
@@ -27,12 +30,12 @@ import java.util.function.BooleanSupplier;
  * smudge through a see-through pill. The selected tab's highlight and the icons keep theirs. The pill's paint calls
  * color() with each of the three as it reads them back. Public, since the call comes from Messenger's own package.
  *
- * <p>Frosted, the default, also blurs what's behind the pill (#277), the way Translucent chat bars blur the messages
- * behind a chat's bars, and lays a tint over the blur like iOS liquid glass. The paint hands over the pill's view as it
- * sets the shadow. The pill is a view group whose fill a child draws, with no background of its own, so the blur goes
- * in as that background, cut to the pill's rounded outline, and the see-through fill lands on top of it. The glass tint,
- * picked under the switch, colours both the blur and the pill's opaque fill so the glass keeps its tint on phones that
- * can't blur.
+ * <p>Frosted, the default, also turns the pill into iOS-style liquid glass (#277): it blurs what's behind the pill,
+ * bends that backdrop through a lens so content near the rim refracts, lays the picked tint over it and draws specular
+ * edge highlights around the rounded rim. The paint hands over the pill's view as it sets the shadow. The pill is a view
+ * group whose fill a child draws, with no background of its own, so the glass goes in as that background, cut to the
+ * pill's rounded outline, and the see-through fill lands on top of it. The glass tint, picked under the switch, colours
+ * both the glass and the pill's opaque fill so it keeps its colour on phones that can't blur.
  */
 public final class SeeThroughTabBar {
     static final String KEY = "see_through_tab_bar";
@@ -57,6 +60,12 @@ public final class SeeThroughTabBar {
     static final int TINT_SHARE = 35;
     /** How much tint sits over the blurred backdrop, out of 255. */
     static final int GLASS_TINT = 0x40;
+    /** How much the glass magnifies the backdrop around its middle, so content near the rim bends inward like a lens. */
+    static float REFRACTION = 1.06f;
+    /** The rim light along the top-left to bottom-right edge, in pixels per dp. */
+    static final float EDGE_DP = 1.4f;
+    /** The softer glow just inside the rim, in pixels per dp. */
+    static final float INNER_GLOW_DP = 3.5f;
     /** Whether this phone can blur without the CPU. Tests answer for themselves. */
     static BooleanSupplier blurs = () -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
 
@@ -210,22 +219,28 @@ public final class SeeThroughTabBar {
     }
 
     /**
-     * The pill's background with Frosted on: the view behind it, blurred, inside the pill's own rounded outline, with the
-     * picked tint laid over the blur like liquid glass, so the corners stay clear and the fill Messenger draws on top
-     * colours it. Another tab's page under the pill gets a blur of its own.
+     * The pill's background with Frosted on: the view behind it, blurred and bent through a slight lens so the edges
+     * refract what scrolls under them, inside the pill's own rounded outline. The picked tint sits over the blur and
+     * specular highlights trace the rim like liquid glass, so the corners stay clear and the fill Messenger draws on top
+     * colours it. Another tab's page under the pill gets a glass of its own.
      */
     @TargetApi(Build.VERSION_CODES.S)
     static final class Frost extends Drawable {
         private final WeakReference<View> pill;
+        private final float density;
         private WeakReference<View> behind = new WeakReference<>(null);
         private Drawable backdrop;
         private final Outline outline = new Outline();
         private final Rect box = new Rect();
+        private final RectF rim = new RectF();
         private final Path shape = new Path();
         private final Paint tintPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint rimPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint glowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
         Frost(View pill) {
             this.pill = new WeakReference<>(pill);
+            density = pill.getResources().getDisplayMetrics().density;
         }
 
         /** The view behind the pill, looked up on every draw, with a new blur when it's another view than last time. */
@@ -255,18 +270,59 @@ public final class SeeThroughTabBar {
                 try {
                     canvas.clipPath(shape);
                     backdrop.setBounds(getBounds());
-                    backdrop.draw(canvas);
+                    // The magnification is centred, so the middle of the bar stays put and only the content near the
+                    // rim is pulled in and bent, the way a thick glass lens refracts what sits behind its edge.
+                    int lens = canvas.save();
+                    try {
+                        canvas.scale(REFRACTION, REFRACTION, box.exactCenterX(), box.exactCenterY());
+                        backdrop.draw(canvas);
+                    } finally {
+                        canvas.restoreToCount(lens);
+                    }
                     int tint = tintColour();
                     if ((tint >>> 24) != 0) {
                         tintPaint.setColor((GLASS_TINT << 24) | (tint & 0x00FFFFFF));
                         canvas.drawPath(shape, tintPaint);
                     }
+                    drawRim(canvas, radius);
                 } finally {
                     canvas.restoreToCount(saved);
                 }
             } catch (RuntimeException error) {
                 Settings.hookFailedPrivately(KEY, "Can't blur behind the tab bar", error);
             }
+        }
+
+        /**
+         * The liquid-glass edge: a bright rim that catches light at the top-left and a dimmer return at the bottom-right,
+         * plus a soft inner glow just inside it. Both follow the pill's own rounded outline and stay inside the clip.
+         */
+        private void drawRim(Canvas canvas, float radius) {
+            float rimWidth = Math.max(1f, density * EDGE_DP);
+            float inset = rimWidth / 2f;
+            rim.set(box.left + inset, box.top + inset, box.right - inset, box.bottom - inset);
+            if (rim.width() <= 0f || rim.height() <= 0f) return;
+            float round = Math.max(0f, radius - inset);
+            rimPaint.setStyle(Paint.Style.STROKE);
+            rimPaint.setStrokeWidth(rimWidth);
+            rimPaint.setShader(new LinearGradient(box.left, box.top, box.right, box.bottom,
+                new int[] {0xE6FFFFFF, 0x66FFFFFF, 0x14FFFFFF, 0x8CFFFFFF},
+                new float[] {0f, 0.3f, 0.62f, 1f}, Shader.TileMode.CLAMP));
+            canvas.drawRoundRect(rim, round, round, rimPaint);
+            rimPaint.setShader(null);
+
+            float glowWidth = Math.max(rimWidth * 2f, density * INNER_GLOW_DP);
+            inset = glowWidth / 2f;
+            rim.set(box.left + inset, box.top + inset, box.right - inset, box.bottom - inset);
+            if (rim.width() <= 0f || rim.height() <= 0f) return;
+            round = Math.max(0f, radius - inset);
+            glowPaint.setStyle(Paint.Style.STROKE);
+            glowPaint.setStrokeWidth(glowWidth);
+            glowPaint.setShader(new LinearGradient(box.left, box.top, box.right, box.bottom,
+                new int[] {0x38FFFFFF, 0x0DFFFFFF, 0x00FFFFFF, 0x24FFFFFF},
+                new float[] {0f, 0.32f, 0.64f, 1f}, Shader.TileMode.CLAMP));
+            canvas.drawRoundRect(rim, round, round, glowPaint);
+            glowPaint.setShader(null);
         }
 
         @Override public void setAlpha(int alpha) { }
