@@ -50,7 +50,6 @@ private fun Instruction.paints(paint: String): Boolean {
 
 /** The register a call passes as its [argument]th, counting the object it's called on as 0. */
 private fun Instruction.argumentRegister(argument: Int): Int = when (this) {
-    is RegisterRangeInstruction -> startRegister + argument
     is FiveRegisterInstruction -> listOf(registerC, registerD, registerE, registerF, registerG)[argument]
     else -> -1
 }
