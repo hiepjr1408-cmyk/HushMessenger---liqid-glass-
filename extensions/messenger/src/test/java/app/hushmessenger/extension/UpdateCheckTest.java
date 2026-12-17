@@ -244,6 +244,8 @@ public class UpdateCheckTest {
     }
 
     @Test public void optOutDestructionAndNewerRequestsCancelDelayedCompletions() throws Exception {
+        // The server holds its reply until after cancellation, so the check's own read timeout must stay clear of it.
+        UpdateCheck.updateTimeoutMillis = 10_000;
         for (int code : new int[] {200, 403}) for (String action : new String[] {"optout", "destroy", "newer"}) {
             Settings.preferences.edit().clear().commit();
             CountDownLatch received = new CountDownLatch(1), finish = new CountDownLatch(1), answered = new CountDownLatch(1);

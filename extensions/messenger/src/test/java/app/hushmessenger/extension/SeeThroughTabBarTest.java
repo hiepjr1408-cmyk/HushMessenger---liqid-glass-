@@ -250,6 +250,9 @@ public class SeeThroughTabBarTest {
             }
         };
         chats.addView(stripes, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        // Let the new stripe layer take its place under the pill before the glass draws it.
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(1));
+        assertTrue(stripes.getWidth() > 0 && stripes.getHeight() > 0);
 
         SeeThroughTabBar.pill(pill);
         Drawable frost = pill.getBackground();
