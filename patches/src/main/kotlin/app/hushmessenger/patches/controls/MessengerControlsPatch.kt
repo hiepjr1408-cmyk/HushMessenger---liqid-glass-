@@ -269,6 +269,7 @@ internal fun MutableMethod.validateHook(hook: String) {
         TAB_BAR_SCROLL_AWAY -> validateTabBarScrollAway()
         TAB_SWIPE -> validateTabSwipe()
         FLOATING_PILL -> validateFloatingPill()
+        LIQUID_GLASS_TAB_BAR -> validateLiquidGlassPill()
         AVATAR_SHAPE -> validateAvatarShape()
         STORY_RING -> validateStoryRing()
         QUIET_CALL_RING -> validateQuietCallRing()
@@ -446,6 +447,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
             TAB_BAR_SCROLL_AWAY -> method.injectTabBarScrollAway()
             TAB_SWIPE -> method.injectTabSwipe()
             FLOATING_PILL -> method.injectFloatingPill()
+            LIQUID_GLASS_TAB_BAR -> method.injectLiquidGlassPill()
             AVATAR_SHAPE -> method.injectAvatarShape()
             STORY_RING -> method.injectStoryRing()
             QUIET_CALL_RING -> method.injectQuietCallRing()
@@ -505,7 +507,7 @@ internal fun injectControl(key: String, methods: Map<String, List<MutableMethod>
 
 /** [manifest] adds the components a control needs, and runs only once its hooks are in. */
 private fun controlPatch(key: String, title: String, summary: String, group: String, vararg hooks: String,
-    manifest: (Document.() -> Unit)? = null): Patch {
+    default: Boolean = true, manifest: (Document.() -> Unit)? = null): Patch {
     var applied = false
     var nativeRoutesApplied = false
     val selected = hooks.toSet().ifEmpty { setOf(key) }
@@ -528,7 +530,7 @@ private fun controlPatch(key: String, title: String, summary: String, group: Str
     return patch(
         name = title,
         description = "$summary Starts off. Turn it on in HushMessenger settings > Controls.",
-        default = true,
+        default = default,
     ) {
         category(group)
         compatibleWith(MessengerTarget.COMPATIBILITY)
@@ -894,6 +896,10 @@ val tabSwipePatch = controlPatch("tab_swipe", "Swipe between tabs",
 val seeThroughTabBarPatch = controlPatch("see_through_tab_bar", "See-through tab bar",
     "Lets your chats show through the floating tab bar at the bottom, as much as you pick in HushMessenger's settings. The tab you're on and the icons stay as they are. Needs Floating tab bar, or Messenger's own floating bar. Restart Messenger to see the change.",
     "Tab bar", FLOATING_PILL)
+@Suppress("unused")
+val liquidGlassTabBarPatch = controlPatch("liquid_glass_tab_bar", "Liquid Glass tab bar",
+    "Gives the bottom tab bar iOS-style Liquid Glass: a blur of the chats behind it, edge highlights along its top rim, and an adjustable tint over the whole pill. Starts on; turn it off or change the tint in HushMessenger settings > Controls. Needs Floating tab bar, or Messenger's own floating bar. Restart Messenger to see the change.",
+    "Tab bar", LIQUID_GLASS_TAB_BAR, default = true)
 @Suppress("unused")
 val holdStoriesPatch = controlPatch("story_hold", "Hold stories at the end", "Keeps a story on screen when it ends instead of moving on to the next one, so you go on with a tap or a swipe. Photos and videos both wait, and the last story stays open until you close it.", "Navigation")
 @Suppress("unused")

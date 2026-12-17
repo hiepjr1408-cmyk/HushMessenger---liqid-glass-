@@ -1224,3 +1224,14 @@ ios_bars.title	Полупрозрачные панели чата
 ios_bars.description	Верхняя панель чата и поле сообщения становятся прозрачными, а сообщения прокручиваются под ними и размыто просвечивают, как панели на iPhone. Нужен Android 12 или новее.
 refresh_rate.title	Частота обновления экрана
 refresh_rate.description	Запрашивает у экрана выбранную ниже частоту обновления каждый раз, когда открывается экран Messenger, например 60 Гц для экономии батареи или самую высокую, которую поддерживает экран, для более плавной прокрутки. Телефон всё равно может её переопределить, например в режиме энергосбережения или когда его собственная настройка плавности движений ограничивает частоту.
+liquid_glass_tab_bar	Liquid Glass tab bar
+liquid_glass_tab_bar_on	Liquid Glass on
+liquid_glass_tab_bar_off	Liquid Glass off
+liquid_glass_tab_bar_none	None
+liquid_glass_tab_bar_light	Light
+liquid_glass_tab_bar_medium	Medium
+liquid_glass_tab_bar_strong	Strong
+liquid_glass_tab_bar_picked	%1$s will show after Messenger restarts
+liquid_glass_tab_bar_help	Liquid Glass blurs the chats behind the tab bar, adds a bright edge along the top rim, and adjusts the tint. Higher strength is stronger.
+liquid_glass_tab_bar.title	Liquid Glass tab bar
+liquid_glass_tab_bar.description	The bottom tab bar gets iOS-style Liquid Glass: blur behind it, edge highlights along its top rim, and an adjustable tint over the whole pill. Starts on; turn it off or change the tint in HushMessenger settings > Controls. Needs Floating tab bar, or Messenger's own floating bar. Restart Messenger to see the change.

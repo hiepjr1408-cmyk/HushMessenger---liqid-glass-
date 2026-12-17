@@ -1224,3 +1224,14 @@ ios_bars.title	แถบแชทแบบโปร่งแสง
 ios_bars.description	แถบด้านบนของแชทและกล่องข้อความจะกลายเป็นโปร่งแสง ข้อความเลื่อนอยู่ใต้แถบและเห็นเบลอ ๆ ผ่านแถบ เหมือนแถบบน iPhone ต้องใช้ Android 12 หรือใหม่กว่า
 refresh_rate.title	อัตรารีเฟรชหน้าจอ
 refresh_rate.description	ขอให้หน้าจอใช้อัตรารีเฟรชที่คุณเลือกด้านล่างทุกครั้งที่หน้าจอของ Messenger เปิดขึ้น เช่น 60 Hz เพื่อประหยัดแบตเตอรี่ หรืออัตราสูงสุดที่หน้าจอทำได้เพื่อให้เลื่อนได้ลื่นขึ้น โทรศัพท์อาจยังไม่ทำตาม เช่น ในโหมดประหยัดพลังงาน หรือเมื่อการตั้งค่าความลื่นไหลของภาพเคลื่อนไหวในโทรศัพท์จำกัดอัตราไว้
+liquid_glass_tab_bar	Liquid Glass tab bar
+liquid_glass_tab_bar_on	Liquid Glass on
+liquid_glass_tab_bar_off	Liquid Glass off
+liquid_glass_tab_bar_none	None
+liquid_glass_tab_bar_light	Light
+liquid_glass_tab_bar_medium	Medium
+liquid_glass_tab_bar_strong	Strong
+liquid_glass_tab_bar_picked	%1$s will show after Messenger restarts
+liquid_glass_tab_bar_help	Liquid Glass blurs the chats behind the tab bar, adds a bright edge along the top rim, and adjusts the tint. Higher strength is stronger.
+liquid_glass_tab_bar.title	Liquid Glass tab bar
+liquid_glass_tab_bar.description	The bottom tab bar gets iOS-style Liquid Glass: blur behind it, edge highlights along its top rim, and an adjustable tint over the whole pill. Starts on; turn it off or change the tint in HushMessenger settings > Controls. Needs Floating tab bar, or Messenger's own floating bar. Restart Messenger to see the change.

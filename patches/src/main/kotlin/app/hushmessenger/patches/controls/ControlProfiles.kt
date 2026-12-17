@@ -178,6 +178,7 @@ internal val PROFILE_348023504 = ControlProfile(
         ),
         "facebook_profile_header" to setOf("LX/A7S;->A0n(LX/1Os;)LX/1HR;"),
         "floating_pill" to setOf("LX/1nx;->A0b(LX/1nx;Z)V"),
+        "liquid_glass_tab_bar" to setOf("LX/1nx;->A0b(LX/1nx;Z)V"),
         "floating_tab_bar" to setOf("LX/1nx;->onCreateView(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Landroid/os/Bundle;)Landroid/view/View;"),
         "font_by_name" to setOf("LX/NBk;->A00(Landroid/content/Context;Ljava/lang/String;I)Landroid/graphics/Typeface;"),
         "font_input" to setOf(

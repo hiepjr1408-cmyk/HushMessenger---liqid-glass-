@@ -1,0 +1,40 @@
+name: Build HushMessenger .mpp (lqglassmess-v3)
+
+on:
+  push:
+    branches: [ "lqglassmess-v3" ]
+  pull_request:
+    branches: [ "lqglassmess-v3" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: 21
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build .mpp bundle
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./gradlew :patches:clean :extensions:messenger:clean :patches:buildAndroid --no-daemon
+
+      - name: Upload .mpp artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hushmessenger-mpp
+          path: patches/build/libs/*.mpp
+          retention-days: 7

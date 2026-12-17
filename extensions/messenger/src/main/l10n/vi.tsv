@@ -341,6 +341,15 @@ see_through_tab_bar_light	Trong hơn
 see_through_tab_bar_clear	Trong nhất
 see_through_tab_bar_picked	%1$s sẽ hiện sau khi Messenger khởi động lại
 see_through_tab_bar_help	Mờ làm nhòe các đoạn chat phía sau thanh trên Android 12 trở lên, Trong nhất cho thấy nhiều nhất.
+liquid_glass_tab_bar	Thanh tab Kính lỏng
+liquid_glass_tab_bar_on	Đã bật Kính lỏng
+liquid_glass_tab_bar_off	Đã tắt Kính lỏng
+liquid_glass_tab_bar_none	Không màu
+liquid_glass_tab_bar_light	Màu nhạt
+liquid_glass_tab_bar_medium	Màu trung bình
+liquid_glass_tab_bar_strong	Màu đậm
+liquid_glass_tab_bar_picked	%1$s sẽ hiện sau khi Messenger khởi động lại
+liquid_glass_tab_bar_help	Kính lỏng làm nhòe các đoạn chat phía sau thanh tab, thêm viền sáng ở cạnh trên và to adjust màu sắc. Mức màu càng cao càng rõ.
 story_row_size_picked	Thanh tin giờ hiện ở %1$s
 story_row_size_help	%1$s gần nhất với cỡ gốc của Messenger, %2$s là nhỏ nhất.
 thin_story_rings_picked	Vòng tin hiện ở %1$s
@@ -1224,3 +1233,5 @@ ios_bars.title	Thanh chat trong mờ
 ios_bars.description	Thanh trên cùng của đoạn chat và hộp tin nhắn trở nên trong mờ, tin nhắn chạy bên dưới và hiện lên mờ qua thanh, giống các thanh trên iPhone. Cần Android 12 hoặc mới hơn.
 refresh_rate.title	Tần số quét màn hình
 refresh_rate.description	Yêu cầu màn hình dùng tần số quét bạn chọn bên dưới mỗi khi một màn hình của Messenger mở ra, chẳng hạn 60 Hz để tiết kiệm pin hoặc mức nhanh nhất màn hình làm được để cuộn mượt hơn. Điện thoại vẫn có thể bỏ qua yêu cầu này, ví dụ khi ở chế độ tiết kiệm pin hoặc khi cài đặt độ mượt chuyển động của máy giới hạn tần số.
+liquid_glass_tab_bar.title	Thanh tab Kính lỏng
+liquid_glass_tab_bar.description	Thanh tab dưới cùng nhận kiểu Kính lỏng của iPhone: làm nhòe đoạn chat phía sau, viền sáng ở cạnh trên và màu sắc điều chỉnh được. Bật mặc định; tắt hoặc đổi màu trong Cài đặt HushMessenger > Điều khiển tính năng. Cần Thanh tab nổi hoặc thanh nổi riêng của Messenger. Khởi động lại Messenger để thấy thay đổi.

@@ -1224,3 +1224,14 @@ ios_bars.title	Yarı saydam sohbet çubukları
 ios_bars.description	Sohbetin üst çubuğu ve mesaj kutusu yarı saydam olur, mesajlar altlarından kayar ve bulanık görünür, iPhone'daki çubuklar gibi. Android 12 veya sonrası gerekir.
 refresh_rate.title	Ekran yenileme hızı
 refresh_rate.description	Bir Messenger ekranı her açıldığında ekrandan aşağıda seçtiğin yenileme hızını ister, örneğin pil tasarrufu için 60 Hz ya da daha akıcı kaydırma için ekranının en yüksek hızı. Telefonun yine de bunu yok sayabilir, örneğin güç tasarrufu modunda ya da kendi hareket akıcılığı ayarı hızı sınırladığında.
+liquid_glass_tab_bar	Liquid Glass tab bar
+liquid_glass_tab_bar_on	Liquid Glass on
+liquid_glass_tab_bar_off	Liquid Glass off
+liquid_glass_tab_bar_none	None
+liquid_glass_tab_bar_light	Light
+liquid_glass_tab_bar_medium	Medium
+liquid_glass_tab_bar_strong	Strong
+liquid_glass_tab_bar_picked	%1$s will show after Messenger restarts
+liquid_glass_tab_bar_help	Liquid Glass blurs the chats behind the tab bar, adds a bright edge along the top rim, and adjusts the tint. Higher strength is stronger.
+liquid_glass_tab_bar.title	Liquid Glass tab bar
+liquid_glass_tab_bar.description	The bottom tab bar gets iOS-style Liquid Glass: blur behind it, edge highlights along its top rim, and an adjustable tint over the whole pill. Starts on; turn it off or change the tint in HushMessenger settings > Controls. Needs Floating tab bar, or Messenger's own floating bar. Restart Messenger to see the change.

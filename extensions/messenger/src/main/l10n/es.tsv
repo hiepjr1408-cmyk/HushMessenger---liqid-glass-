@@ -1224,3 +1224,14 @@ ios_bars.title	Barras del chat translúcidas
 ios_bars.description	La barra de arriba del chat y la caja de mensajes se vuelven translúcidas, con los mensajes pasando por debajo y asomando borrosos, como lo hacen las barras de un iPhone. Necesita Android 12 o posterior.
 refresh_rate.title	Frecuencia de actualización de la pantalla
 refresh_rate.description	Pide a la pantalla la frecuencia de actualización que elijas abajo cada vez que se abre una pantalla de Messenger, como 60 Hz para ahorrar batería o la más rápida de tu pantalla para un desplazamiento más fluido. El teléfono aún puede ignorarla, por ejemplo en modo de ahorro de energía o cuando su propio ajuste de fluidez de movimiento limita la frecuencia.
+liquid_glass_tab_bar	Liquid Glass tab bar
+liquid_glass_tab_bar_on	Liquid Glass on
+liquid_glass_tab_bar_off	Liquid Glass off
+liquid_glass_tab_bar_none	None
+liquid_glass_tab_bar_light	Light
+liquid_glass_tab_bar_medium	Medium
+liquid_glass_tab_bar_strong	Strong
+liquid_glass_tab_bar_picked	%1$s will show after Messenger restarts
+liquid_glass_tab_bar_help	Liquid Glass blurs the chats behind the tab bar, adds a bright edge along the top rim, and adjusts the tint. Higher strength is stronger.
+liquid_glass_tab_bar.title	Liquid Glass tab bar
+liquid_glass_tab_bar.description	The bottom tab bar gets iOS-style Liquid Glass: blur behind it, edge highlights along its top rim, and an adjustable tint over the whole pill. Starts on; turn it off or change the tint in HushMessenger settings > Controls. Needs Floating tab bar, or Messenger's own floating bar. Restart Messenger to see the change.
