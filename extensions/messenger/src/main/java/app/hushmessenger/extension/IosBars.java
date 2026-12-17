@@ -806,15 +806,28 @@ public final class IosBars {
                 base.setColor(color);
                 canvas.drawRect(at, base);
             }
-            if (!(canvas instanceof RecordingCanvas) || list.getWidth() <= 0 || list.getHeight() <= 0) return;
+            if (list.getWidth() <= 0 || list.getHeight() <= 0) return;
+            int[] mine = new int[2], theirs = new int[2];
+            bar.getLocationOnScreen(mine);
+            list.getLocationOnScreen(theirs);
+            int dx = theirs[0] - mine[0] - at.left, dy = theirs[1] - mine[1] - at.top;
+            // A software canvas can't draw a RenderNode, so it gets the content unblurred instead of the flat base colour.
+            // Hardware canvases take the blur below; the lens and glass tint in the caller still apply to both.
+            if (!(canvas instanceof RecordingCanvas)) {
+                canvas.save();
+                try {
+                    canvas.translate(dx, dy);
+                    list.draw(canvas);
+                } finally {
+                    canvas.restore();
+                }
+                return;
+            }
             try {
                 node.setPosition(0, 0, at.width(), at.height());
                 RecordingCanvas into = node.beginRecording();
                 try {
-                    int[] mine = new int[2], theirs = new int[2];
-                    bar.getLocationOnScreen(mine);
-                    list.getLocationOnScreen(theirs);
-                    into.translate(theirs[0] - mine[0] - at.left, theirs[1] - mine[1] - at.top);
+                    into.translate(dx, dy);
                     list.draw(into);
                 } finally {
                     node.endRecording();

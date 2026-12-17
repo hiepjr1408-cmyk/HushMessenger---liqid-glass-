@@ -2,7 +2,7 @@ name: Build Morphe patch bundle
 
 on:
   push:
-    branches: [lqglassmess]
+    branches: [lqglassmess-v2]
   workflow_dispatch:
 
 permissions:
@@ -78,7 +78,7 @@ jobs:
       - name: Upload .mpp
         uses: actions/upload-artifact@v4
         with:
-          name: hushmessenger-lqglassmess-mpp
+          name: hushmessenger-lqglassmess-v2-mpp
           path: patches/build/libs/*.mpp
           if-no-files-found: error
 
