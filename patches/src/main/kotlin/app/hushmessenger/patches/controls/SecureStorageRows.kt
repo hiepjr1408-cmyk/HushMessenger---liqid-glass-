@@ -35,6 +35,7 @@ internal const val SECURE_STORAGE_ROWS_CALL = "$SETTINGS->secureStorageHidden(I)
 private val SECURE_STORAGE_TITLES = setOf(
     Triple(0x7f1417b2, 0x7f1417cf, 0x7f1417a3),
     Triple(0x7f1417b5, 0x7f1417d2, 0x7f1417a6),
+    Triple(0x7f1417b7, 0x7f1417d4, 0x7f1417a8),
 )
 
 /** Where the flag is read: the read's index, the register it lands in, and the titles that proved the page. */

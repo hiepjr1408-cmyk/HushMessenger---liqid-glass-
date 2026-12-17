@@ -90,7 +90,16 @@ internal fun Method.videoPassthroughSite(): Int {
     val mul = twoReg(if (constant) c - 5 else c - 7, Opcode.MUL_LONG_2ADDR)
     val duration = twoReg(if (constant) c - 6 else c - 8, Opcode.IGET_WIDE)
     val widen = twoReg(if (constant) c - 7 else c - 9, Opcode.INT_TO_LONG)
-    val bytes = twoReg(if (constant) c - 9 else c - 11, Opcode.IGET_WIDE)
+    val bytesAt = if (constant) c - 9 else c - 11
+    val bytesInsn = code[bytesAt]
+    val bytes = when {
+        bytesInsn.opcode == Opcode.IGET_WIDE && bytesInsn is TwoRegisterInstruction -> bytesInsn
+        bytesInsn.opcode == Opcode.MOVE_WIDE && bytesInsn is TwoRegisterInstruction &&
+            bytesAt >= 1 && code[bytesAt - 1].opcode == Opcode.IGET_WIDE &&
+            code[bytesAt - 1] is TwoRegisterInstruction &&
+            (code[bytesAt - 1] as TwoRegisterInstruction).registerA == bytesInsn.registerB -> bytesInsn
+        else -> videoTranscodeChanged("${bytesInsn.opcode.name} at the limit")
+    }
     val temp = (code[if (constant) c - 2 else c - 6] as OneRegisterInstruction).registerA
     if (constant) {
         if ((code[c - 2] as OneRegisterInstruction).registerA != temp) videoTranscodeChanged("margin register")
@@ -104,11 +113,13 @@ internal fun Method.videoPassthroughSite(): Int {
         mul.registerA != limit || mul.registerB != duration.registerA || widen.registerA != limit || widen.registerB != limit) {
         videoTranscodeChanged("limit arithmetic")
     }
-    val bytesField = code[if (constant) c - 9 else c - 11].field() ?: videoTranscodeChanged("size field")
+    val bytesFieldSource = if (bytes.opcode == Opcode.MOVE_WIDE) code[bytesAt - 1] else bytes
+    val bytesField = bytesFieldSource.field() ?: videoTranscodeChanged("size field")
     val durationField = code[if (constant) c - 6 else c - 8].field() ?: videoTranscodeChanged("duration field")
+    val bytesSrcReg = (bytesFieldSource as? TwoRegisterInstruction)?.registerB ?: -1
     if (bytes.registerA != size || bytesField.type != "J" || durationField.type != "J" ||
         bytesField.definingClass != durationField.definingClass || bytesField.name == durationField.name ||
-        bytes.registerB != duration.registerB) videoTranscodeChanged("metadata reads")
+        bytesSrcReg != duration.registerB) videoTranscodeChanged("metadata reads")
     // Nothing between the size read and the compare may write the size pair.
     for (at in (if (constant) c - 8 else c - 10) until c) {
         val written = (code[at] as? OneRegisterInstruction)?.registerA ?: continue

@@ -841,8 +841,20 @@ final class MessageLog {
         var mul = twoRegister(code, constant ? c - 5 : c - 7, Opcode.MUL_LONG_2ADDR);
         var duration = twoRegister(code, constant ? c - 6 : c - 8, Opcode.IGET_WIDE);
         var widen = twoRegister(code, constant ? c - 7 : c - 9, Opcode.INT_TO_LONG);
-        var bytes = twoRegister(code, constant ? c - 9 : c - 11, Opcode.IGET_WIDE);
-        if (add == null || div == null || mul == null || duration == null || widen == null || bytes == null) return false;
+        int bytesAt = constant ? c - 9 : c - 11;
+        Instruction bytesInsn = code.get(bytesAt);
+        TwoRegisterInstruction bytes;
+        if (bytesInsn.getOpcode() == Opcode.IGET_WIDE && bytesInsn instanceof TwoRegisterInstruction) {
+            bytes = (TwoRegisterInstruction) bytesInsn;
+        } else if (bytesInsn.getOpcode() == Opcode.MOVE_WIDE && bytesInsn instanceof TwoRegisterInstruction &&
+                bytesAt >= 1 && code.get(bytesAt - 1).getOpcode() == Opcode.IGET_WIDE &&
+                code.get(bytesAt - 1) instanceof TwoRegisterInstruction &&
+                ((TwoRegisterInstruction) code.get(bytesAt - 1)).getRegisterA() == ((TwoRegisterInstruction) bytesInsn).getRegisterB()) {
+            bytes = (TwoRegisterInstruction) bytesInsn;
+        } else {
+            return false;
+        }
+        if (add == null || div == null || mul == null || duration == null || widen == null) return false;
         int temp = register(code.get(constant ? c - 2 : c - 6));
         if (constant) {
             if (register(code.get(c - 2)) != temp) return false;
@@ -855,11 +867,13 @@ final class MessageLog {
         if (add.getRegisterA() != limit || add.getRegisterB() != temp || div.getRegisterA() != limit ||
             div.getRegisterB() != temp || mul.getRegisterA() != limit || mul.getRegisterB() != duration.getRegisterA() ||
             widen.getRegisterA() != limit || widen.getRegisterB() != limit) return false;
-        var bytesField = (FieldReference) ((ReferenceInstruction) bytes).getReference();
+        Instruction bytesFieldSource = bytes.getOpcode() == Opcode.MOVE_WIDE ? code.get(bytesAt - 1) : bytes;
+        var bytesField = (FieldReference) ((ReferenceInstruction) bytesFieldSource).getReference();
         var durationField = (FieldReference) ((ReferenceInstruction) duration).getReference();
+        int bytesSrcReg = bytesFieldSource instanceof TwoRegisterInstruction ? ((TwoRegisterInstruction) bytesFieldSource).getRegisterB() : -1;
         if (bytes.getRegisterA() != size || !"J".equals(bytesField.getType()) || !"J".equals(durationField.getType()) ||
             !bytesField.getDefiningClass().equals(durationField.getDefiningClass()) || bytesField.getName().equals(durationField.getName()) ||
-            bytes.getRegisterB() != duration.getRegisterB()) return false;
+            bytesSrcReg != duration.getRegisterB()) return false;
         // Nothing between the size read and the compare may write the size pair.
         for (int at = (constant ? c - 8 : c - 10); at < c; at++) {
             if (!(code.get(at) instanceof OneRegisterInstruction one)) continue;

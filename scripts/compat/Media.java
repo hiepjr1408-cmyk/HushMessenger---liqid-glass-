@@ -66,11 +66,13 @@ final class Media {
     static final int GENERATE_MENU_LABEL = 0x7f141cad;
     // The same label in 590's 348023504 string pack, three resources on
     static final int GENERATE_MENU_LABEL_504 = 0x7f141cb0;
+    // The same label in 590's 348023501 string pack, two past the 504 label
+    static final int GENERATE_MENU_LABEL_501 = 0x7f141cb2;
     // The cell constructor's parameter count and label field, as in NativeMediaControls.kt (589: 11 and A00)
     static final int AI_CELL_PARAMETERS = 13;
     static final String AI_CELL_LABEL_FIELD = "A01";
-    // The viewer's onCreateDialog override: A1Z in 590 (A1O in 589)
-    static final Set<String> EPHEMERAL_DIALOGS = Set.of("A1Z");
+    // The viewer's onCreateDialog override: A1Z in 590 (A1O in 589); A1U in 348023501.
+    static final Set<String> EPHEMERAL_DIALOGS = Set.of("A1Z", "A1U");
     // The Quicksnap viewer's onCreateView frame: 40 registers in 590 and 589
     static final Set<Integer> QUICKSNAP_FRAMES = Set.of(40);
 
