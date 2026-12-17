@@ -7,6 +7,7 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
@@ -116,7 +117,7 @@ internal fun MutableMethod.injectLiquidGlassPill() {
         """.trimIndent())
     }
     val now = pillCode()
-    val shadow = now.indexOfFirst { it.paints(PILL_SHADOW) }
+    val shadow = now.indexOfFirst { it.paints("->setOutlineAmbientShadowColor(I)V") }
     val view = now[shadow].argumentRegister(0)
     addInstructions(shadow, "invoke-static/range {v$view .. v$view}, $LIQUID_GLASS_PILL_CALL")
 }
