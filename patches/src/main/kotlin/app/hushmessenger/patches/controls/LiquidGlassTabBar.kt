@@ -30,9 +30,9 @@ internal const val LIQUID_GLASS_PILL_CALL = "Lapp/hushmessenger/extension/Liquid
 
 /** The pill's paints, matched by shape and argument, the same set [SeeThroughTabBar.PILL_PAINTS] uses. */
 internal val LIQUID_GLASS_PAINTS = listOf(
-    "$PILL_DRAWABLE->setColor(I)V" to 1,
-    "$PILL_DRAWABLE->setStroke(II)V" to 2,
-    PILL_SHADOW to 1,
+    "Landroid/graphics/drawable/GradientDrawable;->setColor(I)V" to 1,
+    "Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V" to 2,
+    "->setOutlineAmbientShadowColor(I)V" to 1,
     "->setOutlineSpotShadowColor(I)V" to 1,
 )
 
